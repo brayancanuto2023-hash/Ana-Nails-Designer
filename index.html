@@ -1,0 +1,2377 @@
+import React, { useState, useEffect, useMemo, useRef } from 'react';
+import {
+  Calendar, Clock, MapPin, Phone, Instagram, CheckCircle2,
+  ChevronLeft, ChevronRight, Lock, TrendingUp, DollarSign,
+  ShieldCheck, CreditCard, Wallet, QrCode, X,
+  Plus, Trash2, Check, AlertCircle, BarChart3, PieChart as PieChartIcon,
+  ArrowUpRight, ArrowDownRight, Download, Heart, Eye,
+  MessageCircle, Award, Copy, CalendarPlus, UserCheck, Sparkles
+} from 'lucide-react';
+
+// ============================================================================
+// CATÁLOGO OFICIAL — ANA CLARA (@nails.anagc)
+// ============================================================================
+const SERVICES_DATA = [
+  {
+    id: 'fibra-vidro',
+    category: 'alongamento',
+    name: 'Alongamento na Fibra de Vidro',
+    price: 140.00,
+    duration: '2h30',
+    description: 'Curvatura natural, resistência extrema e acabamento impecável preservando a saúde da unha.',
+    popular: true,
+    materialCost: 22.00
+  },
+  {
+    id: 'molde-f1',
+    category: 'alongamento',
+    name: 'Alongamento no Molde F1',
+    price: 135.00,
+    duration: '2h00',
+    description: 'Simetria perfeita, superfície espelhada e agilidade na aplicação.',
+    popular: false,
+    materialCost: 18.00
+  },
+  {
+    id: 'alongamento-tips',
+    category: 'alongamento',
+    name: 'Alongamento na Tips',
+    price: 120.00,
+    duration: '2h00',
+    description: 'Extensão leve, delicada e com ótima durabilidade para o dia a dia.',
+    popular: false,
+    materialCost: 16.00
+  },
+  {
+    id: 'banho-gel',
+    category: 'alongamento',
+    name: 'Banho em Gel',
+    price: 80.00,
+    duration: '1h30',
+    description: 'Blindagem direta sobre a unha natural para fortalecer, evitar quebras e manter o brilho.',
+    popular: true,
+    materialCost: 12.00
+  },
+  {
+    id: 'esmaltacao-gel',
+    category: 'alongamento',
+    name: 'Esmaltação em Gel',
+    price: 60.00,
+    duration: '1h15',
+    description: 'Cor intensa, secagem imediata na cabine e brilho intacto por semanas.',
+    popular: false,
+    materialCost: 9.00
+  },
+  {
+    id: 'manutencao-fibra',
+    category: 'manutencao',
+    name: 'Manutenção Fibra de Vidro',
+    price: 90.00,
+    duration: '1h45',
+    description: 'Manutenção recomendada de 15 a 25 dias. Nivelamento, renovação da estrutura e brilho.',
+    popular: true,
+    materialCost: 14.00
+  },
+  {
+    id: 'remocao',
+    category: 'adicionais',
+    name: 'Remoção',
+    price: 30.00,
+    duration: '45min',
+    description: 'Remoção técnica e cuidadosa sem agredir ou afinar suas unhas naturais.',
+    popular: false,
+    materialCost: 4.00
+  },
+  {
+    id: 'reposicao-unha',
+    category: 'adicionais',
+    name: 'Reposição de Unha (Unidade)',
+    price: 10.00,
+    duration: '20min',
+    description: 'Reconstrução individual caso alguma unha quebre antes da manutenção.',
+    popular: false,
+    materialCost: 2.00
+  }
+];
+
+const NAIL_ART_ADDONS = [
+  { id: 'none', name: 'Sem Nail Art (Lisa / Francesinha clássica)', price: 0 },
+  { id: 'simples', name: 'Nail Art Simples (+ R$ 15,00)', price: 15.00 },
+  { id: 'detalhada', name: 'Nail Art Detalhada (+ R$ 20,00)', price: 20.00 }
+];
+
+const NAIL_SHAPES = [
+  {
+    id: 'Quadrada',
+    name: 'Quadrada',
+    tag: 'Clássica',
+    desc: 'Laterais retas e ponta alinhada. Elegância atemporal que combina com qualquer cor.'
+  },
+  {
+    id: 'Amendoada',
+    name: 'Amendoada',
+    tag: 'Delicada',
+    desc: 'Laterais suavemente afuniladas com ponta ovalada. Alonga visualmente os dedos.'
+  },
+  {
+    id: 'Stiletto',
+    name: 'Stiletto',
+    tag: 'Anti-básico',
+    desc: 'Ponta marcada e ousada. Perfeita para quem ama personalidade e nail arts criativas.'
+  },
+  {
+    id: 'Bailarina',
+    name: 'Bailarina',
+    tag: 'Estilosa',
+    desc: 'Laterais afuniladas com a ponta reta, inspirada na sapatilha de ponta.'
+  }
+];
+
+const QUICK_TIME_PRESETS = ['08:30', '09:00', '10:30', '13:30', '14:00', '15:30', '16:30', '18:30', '19:00'];
+
+const formatDateISO = (date) => {
+  const y = date.getFullYear();
+  const m = String(date.getMonth() + 1).padStart(2, '0');
+  const d = String(date.getDate()).padStart(2, '0');
+  return `${y}-${m}-${d}`;
+};
+
+const formatDateBR = (iso) => {
+  if (!iso) return '';
+  const [y, m, d] = iso.split('-');
+  return `${d}/${m}/${y}`;
+};
+
+const formatCurrency = (val) => {
+  return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+};
+
+// ============================================================================
+// COMPONENTE: CARD TÁTIL 3D EDITORIAL (PERSPECTIVA REALISTA)
+// ============================================================================
+const Editorial3DCard = ({ children, className = '', onClick }) => {
+  const cardRef = useRef(null);
+  const [style, setStyle] = useState({
+    transform: 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateZ(0px)',
+    transition: 'transform 0.25s cubic-bezier(0.22, 1, 0.36, 1)'
+  });
+
+  const handleMouseMove = (e) => {
+    if (!cardRef.current) return;
+    const rect = cardRef.current.getBoundingClientRect();
+    const x = e.clientX - rect.left;
+    const y = e.clientY - rect.top;
+    const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -5;
+    const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 5;
+
+    setStyle({
+      transform: `perspective(1100px) rotateX(${rotateX.toFixed(2)}deg) rotateY(${rotateY.toFixed(2)}deg) translateY(-2px)`,
+      transition: 'transform 0.1s ease-out'
+    });
+  };
+
+  const handleMouseLeave = () => {
+    setStyle({
+      transform: 'perspective(1100px) rotateX(0deg) rotateY(0deg) translateY(0px)',
+      transition: 'transform 0.3s cubic-bezier(0.22, 1, 0.36, 1)'
+    });
+  };
+
+  return (
+    <div
+      ref={cardRef}
+      onClick={onClick}
+      onMouseMove={handleMouseMove}
+      onMouseLeave={handleMouseLeave}
+      style={style}
+      className={className}
+    >
+      {children}
+    </div>
+  );
+};
+
+// ============================================================================
+// COMPONENTE: ILUSTRAÇÃO EDITORIAL DOS FORMATOS DE UNHA
+// ============================================================================
+const NailShapePreview = ({ shapeId, active }) => {
+  const paths = {
+    Quadrada: 'M 33 112 L 33 26 Q 33 20 39 20 L 61 20 Q 67 20 67 26 L 67 112 Z',
+    Amendoada: 'M 33 112 L 33 54 C 33 27 45 13 50 13 C 55 13 67 27 67 54 L 67 112 Z',
+    Stiletto: 'M 33 112 L 34 58 L 50 10 L 66 58 L 67 112 Z',
+    Bailarina: 'M 33 112 L 34 58 L 41 17 Q 42 14 45 14 L 55 14 Q 58 14 59 17 L 66 58 L 67 112 Z'
+  };
+
+  return (
+    <svg viewBox="0 0 100 120" className="w-20 h-24 mx-auto">
+      <defs>
+        <linearGradient id={`nail-fill-${shapeId}`} x1="0%" y1="0%" x2="100%" y2="100%">
+          <stop offset="0%" stopColor={active ? '#FF2E93' : '#D8B4FE'} />
+          <stop offset="55%" stopColor={active ? '#C8A2C8' : '#9D75CB'} />
+          <stop offset="100%" stopColor={active ? '#FF7A3D' : '#3B284C'} />
+        </linearGradient>
+      </defs>
+      {/* Dedo estilizado */}
+      <path d="M 27 120 L 29 74 C 29 65 71 65 71 74 L 73 120 Z" fill="#1F1824" />
+      {/* Lâmina da unha */}
+      <path
+        d={paths[shapeId]}
+        fill={`url(#nail-fill-${shapeId})`}
+        stroke={active ? '#FFE4F1' : 'rgba(216,180,254,0.45)'}
+        strokeWidth="1.4"
+      />
+      {/* Ponto de luz natural */}
+      <path
+        d="M 41 28 L 41 62"
+        stroke="rgba(255,255,255,0.45)"
+        strokeWidth="2.2"
+        strokeLinecap="round"
+      />
+    </svg>
+  );
+};
+
+// ============================================================================
+// COMPONENTE PRINCIPAL: APP
+// ============================================================================
+export default function App() {
+  // Datas iniciais de exemplo para a agenda manual
+  const defaultManualSlots = useMemo(() => {
+    const today = new Date();
+    const d0 = formatDateISO(today);
+    const d1 = new Date(today);
+    d1.setDate(today.getDate() + 1);
+    const d2 = new Date(today);
+    d2.setDate(today.getDate() + 2);
+    const d3 = new Date(today);
+    d3.setDate(today.getDate() + 3);
+
+    return {
+      [d0]: ['14:00', '16:30'],
+      [formatDateISO(d1)]: ['09:00', '13:30', '16:00', '18:30'],
+      [formatDateISO(d2)]: ['10:00', '14:30', '17:00'],
+      [formatDateISO(d3)]: ['09:00', '14:00']
+    };
+  }, []);
+
+  const initialAppointments = useMemo(() => {
+    const today = new Date();
+    const d0 = formatDateISO(today);
+    const yesterday = new Date(today);
+    yesterday.setDate(today.getDate() - 1);
+    const dMinus1 = formatDateISO(yesterday);
+    const d1 = new Date(today);
+    d1.setDate(today.getDate() + 1);
+
+    return [
+      {
+        id: 'AG-01',
+        clientName: 'Mariana Souza',
+        clientPhone: '(43) 99812-3344',
+        serviceId: 'fibra-vidro',
+        serviceName: 'Alongamento na Fibra de Vidro',
+        addonId: 'detalhada',
+        addonName: 'Nail Art Detalhada',
+        shape: 'Amendoada',
+        date: dMinus1,
+        time: '14:00',
+        total: 160.00,
+        materialCost: 24.00,
+        paymentMethod: 'Pix',
+        status: 'Concluído',
+        notes: 'Francesinha lilás com brilho'
+      },
+      {
+        id: 'AG-02',
+        clientName: 'Beatriz Lima (UTFPR)',
+        clientPhone: '(43) 99123-5590',
+        serviceId: 'banho-gel',
+        serviceName: 'Banho em Gel',
+        addonId: 'none',
+        addonName: 'Sem Nail Art',
+        shape: 'Amendoada',
+        date: d0,
+        time: '14:00',
+        total: 80.00,
+        materialCost: 12.00,
+        paymentMethod: 'Pix',
+        status: 'Confirmado',
+        notes: 'Tom natural rosado'
+      },
+      {
+        id: 'AG-03',
+        clientName: 'Julia Rocha',
+        clientPhone: '(43) 98845-1029',
+        serviceId: 'fibra-vidro',
+        serviceName: 'Alongamento na Fibra de Vidro',
+        addonId: 'detalhada',
+        addonName: 'Nail Art Detalhada',
+        shape: 'Stiletto',
+        date: formatDateISO(d1),
+        time: '16:00',
+        total: 160.00,
+        materialCost: 24.00,
+        paymentMethod: 'Cartão Crédito (3x)',
+        status: 'Aguardando Confirmação',
+        notes: 'Estilo anti-básico com pedrarias'
+      }
+    ];
+  }, []);
+
+  const initialExpenses = useMemo(() => {
+    const today = formatDateISO(new Date());
+    return [
+      { id: 'EXP-1', title: 'Gel Construtor & Top Coat', amount: 165.00, category: 'Materiais', date: today },
+      { id: 'EXP-2', title: 'Brocas e Lixas Descartáveis', amount: 58.00, category: 'Materiais', date: today }
+    ];
+  }, []);
+
+  // ============================================================================
+  // ESTADOS PERSISTIDOS (HORÁRIOS MANUAIS, AGENDAMENTOS E CAIXA)
+  // ============================================================================
+  const [manualSlots, setManualSlots] = useState(() => {
+    try {
+      const saved = localStorage.getItem('anagc_manual_slots_v2');
+      return saved ? JSON.parse(saved) : defaultManualSlots;
+    } catch {
+      return defaultManualSlots;
+    }
+  });
+
+  const [appointments, setAppointments] = useState(() => {
+    try {
+      const saved = localStorage.getItem('anagc_appointments_v2');
+      return saved ? JSON.parse(saved) : initialAppointments;
+    } catch {
+      return initialAppointments;
+    }
+  });
+
+  const [expenses, setExpenses] = useState(() => {
+    try {
+      const saved = localStorage.getItem('anagc_expenses_v2');
+      return saved ? JSON.parse(saved) : initialExpenses;
+    } catch {
+      return initialExpenses;
+    }
+  });
+
+  const [manualIncome, setManualIncome] = useState(() => {
+    try {
+      const saved = localStorage.getItem('anagc_manual_income_v2');
+      return saved ? JSON.parse(saved) : [];
+    } catch {
+      return [];
+    }
+  });
+
+  const [monthlyGoal, setMonthlyGoal] = useState(() => {
+    try {
+      const saved = localStorage.getItem('anagc_goal_v2');
+      return saved ? Number(saved) : 4500;
+    } catch {
+      return 4500;
+    }
+  });
+
+  useEffect(() => {
+    try { localStorage.setItem('anagc_manual_slots_v2', JSON.stringify(manualSlots)); } catch {}
+  }, [manualSlots]);
+
+  useEffect(() => {
+    try { localStorage.setItem('anagc_appointments_v2', JSON.stringify(appointments)); } catch {}
+  }, [appointments]);
+
+  useEffect(() => {
+    try { localStorage.setItem('anagc_expenses_v2', JSON.stringify(expenses)); } catch {}
+  }, [expenses]);
+
+  useEffect(() => {
+    try { localStorage.setItem('anagc_manual_income_v2', JSON.stringify(manualIncome)); } catch {}
+  }, [manualIncome]);
+
+  useEffect(() => {
+    try { localStorage.setItem('anagc_goal_v2', String(monthlyGoal)); } catch {}
+  }, [monthlyGoal]);
+
+  // Estados da Área Pública
+  const [activeCategory, setActiveCategory] = useState('todos');
+  const [selectedServiceId, setSelectedServiceId] = useState('fibra-vidro');
+  const [selectedAddonId, setSelectedAddonId] = useState('none');
+  const [selectedShape, setSelectedShape] = useState('Amendoada');
+  const [selectedPayment, setSelectedPayment] = useState('Pix');
+
+  const [currentMonth, setCurrentMonth] = useState(() => {
+    const now = new Date();
+    return new Date(now.getFullYear(), now.getMonth(), 1);
+  });
+  const [selectedDate, setSelectedDate] = useState(() => formatDateISO(new Date()));
+  const [selectedTime, setSelectedTime] = useState('');
+  const [clientName, setClientName] = useState('');
+  const [clientPhone, setClientPhone] = useState('');
+  const [clientNotes, setClientNotes] = useState('');
+  const [bookingError, setBookingError] = useState('');
+  const [confirmedReceipt, setConfirmedReceipt] = useState(null);
+
+  // ============================================================================
+  // ESTADOS DO PAINEL CEO OCULTO
+  // ============================================================================
+  const [logoClicks, setLogoClicks] = useState(0);
+  const [showCeoLogin, setShowCeoLogin] = useState(false);
+  const [ceoAuthenticated, setCeoAuthenticated] = useState(false);
+  const [ceoPasswordInput, setCeoPasswordInput] = useState('');
+  const [ceoLoginError, setCeoLoginError] = useState('');
+  const [ceoTab, setCeoTab] = useState('horarios'); // 'horarios' | 'agendamentos' | 'financeiro'
+  const [agendaStatusFilter, setAgendaStatusFilter] = useState('Todos');
+
+  // Controle Manual de Horários (CEO)
+  const [ceoManageDate, setCeoManageDate] = useState(() => formatDateISO(new Date()));
+  const [customTimeInput, setCustomTimeInput] = useState('');
+  const [copyTargetDate, setCopyTargetDate] = useState('');
+  const [slotFeedback, setSlotFeedback] = useState('');
+
+  // Lançamentos Manuais no Caixa (CEO)
+  const [cashType, setCashType] = useState('saida'); // 'saida' | 'entrada'
+  const [cashTitle, setCashTitle] = useState('');
+  const [cashAmount, setCashAmount] = useState('');
+  const [cashCategory, setCashCategory] = useState('Materiais');
+  const [isEditingGoal, setIsEditingGoal] = useState(false);
+  const [tempGoalInput, setTempGoalInput] = useState(String(monthlyGoal));
+
+  // Gatilho secreto: 3 cliques no logo "ANA CLARA"
+  const handleLogoSecretClick = () => {
+    const next = logoClicks + 1;
+    if (next >= 3) {
+      setLogoClicks(0);
+      if (!ceoAuthenticated) {
+        setShowCeoLogin(true);
+      }
+    } else {
+      setLogoClicks(next);
+      setTimeout(() => setLogoClicks(0), 1800);
+    }
+  };
+
+  const handleCeoLoginSubmit = (e) => {
+    e.preventDefault();
+    if (ceoPasswordInput === 'ana2026') {
+      setCeoAuthenticated(true);
+      setShowCeoLogin(false);
+      setCeoPasswordInput('');
+      setCeoLoginError('');
+    } else {
+      setCeoLoginError('Senha incorreta.');
+    }
+  };
+
+  // ============================================================================
+  // LÓGICA DE HORÁRIOS 100% MANUAL
+  // ============================================================================
+  const selectedServiceObj = useMemo(
+    () => SERVICES_DATA.find((s) => s.id === selectedServiceId) || SERVICES_DATA[0],
+    [selectedServiceId]
+  );
+
+  const selectedAddonObj = useMemo(
+    () => NAIL_ART_ADDONS.find((a) => a.id === selectedAddonId) || NAIL_ART_ADDONS[0],
+    [selectedAddonId]
+  );
+
+  const bookingTotal = selectedServiceObj.price + selectedAddonObj.price;
+  const installment3x = bookingTotal / 3;
+
+  // Horários abertos manualmente pela Ana na data selecionada
+  const openSlotsForSelectedDate = useMemo(() => {
+    const slots = manualSlots[selectedDate] || [];
+    return [...slots].sort();
+  }, [manualSlots, selectedDate]);
+
+  // Horários que já têm solicitação/reserva na data selecionada (não cancelados)
+  const reservedTimesForSelectedDate = useMemo(() => {
+    return appointments
+      .filter((app) => app.date === selectedDate && app.status !== 'Cancelado')
+      .map((app) => app.time);
+  }, [appointments, selectedDate]);
+
+  // Horários realmente livres para a cliente escolher
+  const availableSlotsForClient = useMemo(() => {
+    return openSlotsForSelectedDate.filter((t) => !reservedTimesForSelectedDate.includes(t));
+  }, [openSlotsForSelectedDate, reservedTimesForSelectedDate]);
+
+  // Dias do mês no calendário
+  const calendarDays = useMemo(() => {
+    const year = currentMonth.getFullYear();
+    const month = currentMonth.getMonth();
+    const firstDayWeekday = new Date(year, month, 1).getDay();
+    const daysInMonth = new Date(year, month + 1, 0).getDate();
+
+    const days = [];
+    for (let i = 0; i < firstDayWeekday; i++) days.push(null);
+    for (let d = 1; d <= daysInMonth; d++) days.push(new Date(year, month, d));
+    return days;
+  }, [currentMonth]);
+
+  const todayISO = formatDateISO(new Date());
+
+  const handleSelectServiceAndScroll = (serviceId) => {
+    setSelectedServiceId(serviceId);
+    const el = document.getElementById('agendamento');
+    if (el) el.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const handleConfirmBooking = (e) => {
+    e.preventDefault();
+    setBookingError('');
+
+    if (!selectedDate) {
+      setBookingError('Escolha uma data no calendário.');
+      return;
+    }
+    if (!selectedTime) {
+      setBookingError('Selecione um dos horários disponíveis abertos pela Ana.');
+      return;
+    }
+    if (!availableSlotsForClient.includes(selectedTime)) {
+      setBookingError('Este horário não está mais disponível. Escolha outro horário.');
+      return;
+    }
+    if (!clientName.trim() || !clientPhone.trim()) {
+      setBookingError('Preencha seu nome e WhatsApp para solicitar seu horário.');
+      return;
+    }
+
+    const newBooking = {
+      id: `AG-${Math.floor(100 + Math.random() * 900)}`,
+      clientName: clientName.trim(),
+      clientPhone: clientPhone.trim(),
+      serviceId: selectedServiceObj.id,
+      serviceName: selectedServiceObj.name,
+      addonId: selectedAddonObj.id,
+      addonName: selectedAddonObj.id === 'none' ? 'Sem Nail Art' : selectedAddonObj.name.split(' (+')[0],
+      shape: selectedShape,
+      date: selectedDate,
+      time: selectedTime,
+      total: bookingTotal,
+      materialCost: selectedServiceObj.materialCost + (selectedAddonObj.price > 0 ? 2 : 0),
+      paymentMethod: selectedPayment,
+      status: 'Aguardando Confirmação',
+      notes: clientNotes.trim()
+    };
+
+    setAppointments((prev) => [newBooking, ...prev]);
+    setConfirmedReceipt(newBooking);
+    setSelectedTime('');
+    setClientNotes('');
+  };
+
+  const buildWhatsAppLink = (booking) => {
+    const formattedDate = formatDateBR(booking.date);
+    const msg =
+      `Oi Ana! Acabei de solicitar um horário pelo seu site:\n\n` +
+      `• *Procedimento:* ${booking.serviceName}\n` +
+      `• *Nail Art:* ${booking.addonName}\n` +
+      `• *Formato:* ${booking.shape}\n` +
+      `• *Data e Horário:* ${formattedDate} às *${booking.time}*\n` +
+      `• *Pagamento:* ${booking.paymentMethod}\n` +
+      `• *Valor:* ${formatCurrency(booking.total)}\n` +
+      `• *Nome:* ${booking.clientName}\n` +
+      (booking.notes ? `• *Obs:* ${booking.notes}\n` : '') +
+      `\nPode confirmar pra mim?`;
+
+    return `https://wa.me/5543996324167?text=${encodeURIComponent(msg)}`;
+  };
+
+  // ============================================================================
+  // FUNÇÕES DO PAINEL CEO (GESTÃO MANUAL DE HORÁRIOS & CAIXA)
+  // ============================================================================
+  const showTemporaryFeedback = (msg) => {
+    setSlotFeedback(msg);
+    setTimeout(() => setSlotFeedback(''), 3000);
+  };
+
+  const handleAddManualSlot = (timeStr) => {
+    const cleanTime = timeStr.trim();
+    if (!/^([01]\d|2[0-3]):([0-5]\d)$/.test(cleanTime)) {
+      showTemporaryFeedback('Use o formato HH:MM (ex: 14:30)');
+      return;
+    }
+
+    setManualSlots((prev) => {
+      const current = prev[ceoManageDate] || [];
+      if (current.includes(cleanTime)) {
+        showTemporaryFeedback(`O horário ${cleanTime} já está aberto neste dia.`);
+        return prev;
+      }
+      const updated = [...current, cleanTime].sort();
+      showTemporaryFeedback(`Horário ${cleanTime} aberto para ${formatDateBR(ceoManageDate)}!`);
+      return { ...prev, [ceoManageDate]: updated };
+    });
+    setCustomTimeInput('');
+  };
+
+  const handleRemoveManualSlot = (dateISO, timeToRemove) => {
+    setManualSlots((prev) => {
+      const current = prev[dateISO] || [];
+      const updated = current.filter((t) => t !== timeToRemove);
+      const copy = { ...prev };
+      if (updated.length === 0) {
+        delete copy[dateISO];
+      } else {
+        copy[dateISO] = updated;
+      }
+      return copy;
+    });
+    showTemporaryFeedback(`Horário ${timeToRemove} removido.`);
+  };
+
+  const handleCopySlotsToDate = () => {
+    if (!copyTargetDate) {
+      showTemporaryFeedback('Selecione a data de destino para copiar.');
+      return;
+    }
+    const sourceSlots = manualSlots[ceoManageDate] || [];
+    if (sourceSlots.length === 0) {
+      showTemporaryFeedback('Não há horários abertos na data atual para copiar.');
+      return;
+    }
+    setManualSlots((prev) => {
+      const existing = prev[copyTargetDate] || [];
+      const merged = Array.from(new Set([...existing, ...sourceSlots])).sort();
+      return { ...prev, [copyTargetDate]: merged };
+    });
+    showTemporaryFeedback(`Horários copiados para ${formatDateBR(copyTargetDate)}!`);
+    setCopyTargetDate('');
+  };
+
+  const handleUpdateBookingStatus = (id, newStatus) => {
+    setAppointments((prev) =>
+      prev.map((app) => (app.id === id ? { ...app, status: newStatus } : app))
+    );
+  };
+
+  const handleDeleteBooking = (id) => {
+    setAppointments((prev) => prev.filter((app) => app.id !== id));
+  };
+
+  const handleAddCashEntry = (e) => {
+    e.preventDefault();
+    if (!cashTitle.trim() || !cashAmount || Number(cashAmount) <= 0) return;
+    const entry = {
+      id: `CASH-${Date.now()}`,
+      title: cashTitle.trim(),
+      amount: Number(cashAmount),
+      category: cashCategory,
+      date: formatDateISO(new Date())
+    };
+    if (cashType === 'saida') {
+      setExpenses((prev) => [entry, ...prev]);
+    } else {
+      setManualIncome((prev) => [entry, ...prev]);
+    }
+    setCashTitle('');
+    setCashAmount('');
+  };
+
+  // ============================================================================
+  // MÉTRICAS FINANCEIRAS DO PAINEL CEO
+  // ============================================================================
+  const ceoMetrics = useMemo(() => {
+    const completedApps = appointments.filter((a) => a.status === 'Concluído');
+    const pendingOrConfirmed = appointments.filter(
+      (a) => a.status === 'Confirmado' || a.status === 'Aguardando Confirmação'
+    );
+
+    const servicesRealized = completedApps.reduce((acc, i) => acc + Number(i.total), 0);
+    const extraIncomeTotal = manualIncome.reduce((acc, i) => acc + Number(i.amount), 0);
+    const realizedRevenue = servicesRealized + extraIncomeTotal;
+
+    const scheduledRevenue = pendingOrConfirmed.reduce((acc, i) => acc + Number(i.total), 0);
+    const totalProjected = realizedRevenue + scheduledRevenue;
+
+    const materialCosts = completedApps.reduce((acc, i) => acc + Number(i.materialCost || 15), 0);
+    const expensesTotal = expenses.reduce((acc, i) => acc + Number(i.amount), 0);
+    const netProfit = realizedRevenue - materialCosts - expensesTotal;
+
+    const avgTicket = completedApps.length > 0 ? servicesRealized / completedApps.length : 0;
+
+    // Agrupamento por procedimento (Concluídos + Confirmados)
+    const activeApps = appointments.filter((a) => a.status !== 'Cancelado');
+    const byService = {};
+    activeApps.forEach((a) => {
+      byService[a.serviceName] = (byService[a.serviceName] || 0) + Number(a.total);
+    });
+    const serviceBreakdown = Object.entries(byService)
+      .map(([name, value]) => ({ name, value }))
+      .sort((a, b) => b.value - a.value);
+
+    // Agrupamento por forma de pagamento
+    const byPayment = {};
+    activeApps.forEach((a) => {
+      const key = a.paymentMethod.includes('Cartão') ? 'Cartão Crédito (até 3x)' : a.paymentMethod;
+      byPayment[key] = (byPayment[key] || 0) + Number(a.total);
+    });
+    const paymentBreakdown = Object.entries(byPayment).map(([name, value]) => ({ name, value }));
+
+    const goalPercentage = Math.min(100, Math.round((realizedRevenue / (monthlyGoal || 1)) * 100));
+
+    return {
+      realizedRevenue,
+      scheduledRevenue,
+      totalProjected,
+      materialCosts,
+      expensesTotal,
+      netProfit,
+      avgTicket,
+      completedCount: completedApps.length,
+      pendingCount: pendingOrConfirmed.length,
+      serviceBreakdown,
+      paymentBreakdown,
+      goalPercentage
+    };
+  }, [appointments, expenses, manualIncome, monthlyGoal]);
+
+  const handleExportReport = () => {
+    const lines = [
+      'FECHAMENTO DE CAIXA - ANA CLARA NAIL DESIGNER (@nails.anagc)',
+      `Data de emissão: ${new Date().toLocaleString('pt-BR')}`,
+      '------------------------------------------------------------------',
+      `Receita Já Realizada no Caixa: ${formatCurrency(ceoMetrics.realizedRevenue)}`,
+      `Receita Agendada (A Receber): ${formatCurrency(ceoMetrics.scheduledRevenue)}`,
+      `Custo Estimado de Insumos: -${formatCurrency(ceoMetrics.materialCosts)}`,
+      `Despesas Lançadas: -${formatCurrency(ceoMetrics.expensesTotal)}`,
+      `LUCRO LÍQUIDO NO BOLSO: ${formatCurrency(ceoMetrics.netProfit)}`,
+      `Ticket Médio: ${formatCurrency(ceoMetrics.avgTicket)}`,
+      '------------------------------------------------------------------',
+      'AGENDA E ATENDIMENTOS:',
+      ...appointments.map(
+        (a) => `[${formatDateBR(a.date)} ${a.time}] ${a.clientName} (${a.clientPhone}) - ${a.serviceName} | ${formatCurrency(a.total)} | ${a.status}`
+      )
+    ];
+
+    const blob = new Blob([lines.join('\n')], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `Caixa-AnaNails-${formatDateISO(new Date())}.txt`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  // ============================================================================
+  // RENDERIZAÇÃO DO PAINEL CEO OCULTO (QUANDO AUTENTICADO)
+  // ============================================================================
+  if (ceoAuthenticated) {
+    const ceoSlotsForSelectedDate = manualSlots[ceoManageDate] || [];
+    const filteredAgenda = appointments.filter((app) =>
+      agendaStatusFilter === 'Todos' ? true : app.status === agendaStatusFilter
+    );
+
+    return (
+      <div className="min-h-screen bg-[#0F0C11] text-[#F8F5FA] font-sans selection:bg-[#FF2E93] selection:text-white">
+        <style>{`
+          @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=DM+Sans:wght@400;500;600;700&display=swap');
+          .font-editorial { font-family: 'Cormorant Garamond', serif; }
+          .font-clean { font-family: 'DM Sans', sans-serif; }
+          .studio-texture {
+            background-color: #0F0C11;
+            background-image: url("data:image/svg+xml,%3Csvg width='120' height='120' viewBox='0 0 120 120' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23D8B4FE' fill-opacity='0.03'%3E%3Cpath d='M25 18c4-3 11-2 14 3 3 4 1 11-4 13-5 2-11-1-13-6-2-4 0-8 3-10zm55 12c5-2 11 1 13 6 2 5-1 11-6 12-5 2-10-2-12-7-1-4 1-9 5-11zM18 75c5-3 12-1 14 4 3 5 0 11-5 13-5 2-11-1-13-6-2-4 0-9 4-11zm68 8c4-3 11-2 14 3 3 5 1 11-4 13-5 2-11-1-13-6-1-4 0-8 3-10zM52 52c4-2 9 0 11 4 2 4 0 9-4 11-4 2-9 0-11-4-2-4 0-9 4-11z'/%3E%3C/g%3E%3C/svg%3E");
+          }
+        `}</style>
+
+        <div className="studio-texture min-h-screen pb-16 font-clean">
+          {/* Topo do Painel CEO */}
+          <header className="sticky top-0 z-40 bg-[#151019]/95 backdrop-blur-md border-b border-[#D8B4FE]/15">
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 py-4 flex flex-wrap items-center justify-between gap-4">
+              <div>
+                <div className="flex items-center gap-2.5">
+                  <h1 className="font-editorial text-2xl sm:text-3xl font-bold text-white tracking-wide">
+                    Gestão • Ana Clara
+                  </h1>
+                  <span className="px-2.5 py-0.5 text-[11px] font-bold uppercase tracking-wider rounded-md bg-[#FF2E93]/20 text-[#FF2E93] border border-[#FF2E93]/40">
+                    Painel CEO
+                  </span>
+                </div>
+                <p className="text-xs text-[#C8A2C8]/70">
+                  Controle manual de horários, pedidos de clientes e caixa do estúdio
+                </p>
+              </div>
+
+              <div className="flex items-center gap-2.5">
+                <button
+                  onClick={handleExportReport}
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-white/5 hover:bg-white/10 border border-[#D8B4FE]/20 text-[#D8B4FE] text-xs sm:text-sm font-medium transition cursor-pointer"
+                >
+                  <Download className="w-4 h-4 text-[#FF7A3D]" />
+                  <span className="hidden sm:inline">Baixar Fechamento</span>
+                </button>
+
+                <button
+                  onClick={() => setCeoAuthenticated(false)}
+                  className="flex items-center gap-2 px-4 py-2 rounded-xl bg-[#FF2E93] hover:bg-[#e02480] text-white text-xs sm:text-sm font-bold transition cursor-pointer"
+                >
+                  <Eye className="w-4 h-4" />
+                  Voltar ao Site
+                </button>
+              </div>
+            </div>
+
+            {/* Abas do Painel */}
+            <div className="max-w-7xl mx-auto px-4 sm:px-6 flex gap-2 overflow-x-auto pb-3">
+              {[
+                { id: 'horarios', label: '1. Gerenciar Horários (Manual)', icon: Clock },
+                { id: 'agendamentos', label: `2. Pedidos & Clientes (${appointments.length})`, icon: Calendar },
+                { id: 'financeiro', label: '3. Financeiro & Caixa CEO', icon: DollarSign }
+              ].map((tab) => {
+                const Icon = tab.icon;
+                const active = ceoTab === tab.id;
+                return (
+                  <button
+                    key={tab.id}
+                    onClick={() => setCeoTab(tab.id)}
+                    className={`flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold whitespace-nowrap transition cursor-pointer ${
+                      active
+                        ? 'bg-[#D8B4FE] text-[#0F0C11] shadow-md'
+                        : 'bg-white/5 text-[#D8B4FE]/80 hover:bg-white/10'
+                    }`}
+                  >
+                    <Icon className="w-4 h-4" />
+                    {tab.label}
+                  </button>
+                );
+              })}
+            </div>
+          </header>
+
+          <main className="max-w-7xl mx-auto px-4 sm:px-6 pt-8 space-y-8">
+            {/* ==============================================================
+                ABA 1: CONTROLE 100% MANUAL DE HORÁRIOS
+               ============================================================== */}
+            {ceoTab === 'horarios' && (
+              <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                {/* Coluna Esquerda: Abrir Horários */}
+                <div className="lg:col-span-6 rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6 space-y-6">
+                  <div>
+                    <h2 className="font-editorial text-2xl font-bold text-white">
+                      Abrir Horários na Agenda
+                    </h2>
+                    <p className="text-xs text-[#C8A2C8]/75 mt-1">
+                      Somente os horários que você cadastrar aqui ficarão visíveis para as clientes agendarem no site.
+                    </p>
+                  </div>
+
+                  {slotFeedback && (
+                    <div className="p-3 rounded-xl bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-xs font-medium">
+                      {slotFeedback}
+                    </div>
+                  )}
+
+                  {/* Escolher Data */}
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#D8B4FE] mb-2">
+                      Selecione a Data
+                    </label>
+                    <input
+                      type="date"
+                      value={ceoManageDate}
+                      onChange={(e) => setCeoManageDate(e.target.value)}
+                      className="w-full px-4 py-3 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/30 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                    />
+                  </div>
+
+                  {/* Atalhos Rápidos de Horário */}
+                  <div>
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#D8B4FE] mb-2">
+                      Toque para liberar horários rápidos em {formatDateBR(ceoManageDate)}:
+                    </label>
+                    <div className="flex flex-wrap gap-2">
+                      {QUICK_TIME_PRESETS.map((preset) => {
+                        const alreadyOpen = ceoSlotsForSelectedDate.includes(preset);
+                        return (
+                          <button
+                            key={preset}
+                            type="button"
+                            onClick={() =>
+                              alreadyOpen
+                                ? handleRemoveManualSlot(ceoManageDate, preset)
+                                : handleAddManualSlot(preset)
+                            }
+                            className={`px-3.5 py-2 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                              alreadyOpen
+                                ? 'bg-[#FF2E93] border-[#FF2E93] text-white'
+                                : 'bg-[#0F0C11] border-[#D8B4FE]/25 text-[#D8B4FE] hover:border-[#FF2E93]'
+                            }`}
+                          >
+                            {alreadyOpen ? `✓ ${preset}` : `+ ${preset}`}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
+                  {/* Digitar Horário Personalizado */}
+                  <div className="pt-2 border-t border-white/10">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#D8B4FE] mb-2">
+                      Ou digite um horário específico (ex: 10:15, 19:30):
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="time"
+                        value={customTimeInput}
+                        onChange={(e) => setCustomTimeInput(e.target.value)}
+                        className="flex-1 px-4 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/30 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                      />
+                      <button
+                        type="button"
+                        onClick={() => handleAddManualSlot(customTimeInput)}
+                        className="px-5 py-2.5 rounded-xl bg-[#D8B4FE] hover:bg-[#c69bf8] text-[#0F0C11] font-bold text-sm transition cursor-pointer"
+                      >
+                        Abrir Horário
+                      </button>
+                    </div>
+                  </div>
+
+                  {/* Copiar Horários para Outro Dia */}
+                  <div className="pt-3 border-t border-white/10">
+                    <label className="block text-xs font-bold uppercase tracking-wider text-[#FF7A3D] mb-2">
+                      Copiar estes horários para outro dia:
+                    </label>
+                    <div className="flex gap-2">
+                      <input
+                        type="date"
+                        value={copyTargetDate}
+                        onChange={(e) => setCopyTargetDate(e.target.value)}
+                        className="flex-1 px-4 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/30 text-white text-sm focus:outline-none focus:border-[#FF7A3D]"
+                      />
+                      <button
+                        type="button"
+                        onClick={handleCopySlotsToDate}
+                        className="flex items-center gap-1.5 px-4 py-2.5 rounded-xl bg-[#FF7A3D] hover:bg-[#f26b2d] text-[#0F0C11] font-bold text-xs sm:text-sm transition cursor-pointer"
+                      >
+                        <Copy className="w-4 h-4" />
+                        Copiar
+                      </button>
+                    </div>
+                  </div>
+                </div>
+
+                {/* Coluna Direita: Horários Abertos no Dia e Visão Geral */}
+                <div className="lg:col-span-6 space-y-6">
+                  <div className="rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6">
+                    <div className="flex items-center justify-between mb-4">
+                      <div>
+                        <h3 className="font-editorial text-xl font-bold text-white">
+                          Horários Abertos em {formatDateBR(ceoManageDate)}
+                        </h3>
+                        <p className="text-xs text-[#C8A2C8]/70">
+                          Clique no "X" para fechar/remover qualquer horário
+                        </p>
+                      </div>
+                      <span className="px-3 py-1 rounded-full bg-[#D8B4FE]/15 text-[#D8B4FE] text-xs font-bold">
+                        {ceoSlotsForSelectedDate.length} vagas
+                      </span>
+                    </div>
+
+                    {ceoSlotsForSelectedDate.length === 0 ? (
+                      <div className="p-6 rounded-xl bg-[#0F0C11] border border-dashed border-[#D8B4FE]/20 text-center text-xs text-[#C8A2C8]/65">
+                        Nenhum horário aberto neste dia. Use os botões ao lado para liberar horários.
+                      </div>
+                    ) : (
+                      <div className="grid grid-cols-2 sm:grid-cols-3 gap-2.5">
+                        {ceoSlotsForSelectedDate.map((slot) => {
+                          const bookingInSlot = appointments.find(
+                            (a) =>
+                              a.date === ceoManageDate &&
+                              a.time === slot &&
+                              a.status !== 'Cancelado'
+                          );
+                          return (
+                            <div
+                              key={slot}
+                              className={`p-3 rounded-xl border flex items-center justify-between ${
+                                bookingInSlot
+                                  ? 'bg-[#FF2E93]/15 border-[#FF2E93]/40'
+                                  : 'bg-[#0F0C11] border-[#D8B4FE]/25'
+                              }`}
+                            >
+                              <div>
+                                <div className="font-bold text-white text-sm">{slot}</div>
+                                <div className="text-[11px] text-[#C8A2C8]/75 truncate max-w-[110px]">
+                                  {bookingInSlot ? bookingInSlot.clientName : 'Livre no site'}
+                                </div>
+                              </div>
+                              <button
+                                type="button"
+                                onClick={() => handleRemoveManualSlot(ceoManageDate, slot)}
+                                className="p-1.5 rounded-lg hover:bg-rose-500/20 text-[#C8A2C8]/60 hover:text-rose-400 transition cursor-pointer"
+                                title="Remover horário"
+                              >
+                                <X className="w-4 h-4" />
+                              </button>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Próximos dias com vagas abertas */}
+                  <div className="rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6">
+                    <h3 className="font-bold text-sm uppercase tracking-wider text-[#D8B4FE] mb-3">
+                      Resumo de Dias com Horários Abertos
+                    </h3>
+                    <div className="space-y-2 max-h-60 overflow-y-auto pr-1">
+                      {Object.entries(manualSlots)
+                        .filter(([, slots]) => slots && slots.length > 0)
+                        .sort(([dA], [dB]) => dA.localeCompare(dB))
+                        .map(([dateKey, slots]) => (
+                          <div
+                            key={dateKey}
+                            onClick={() => setCeoManageDate(dateKey)}
+                            className={`p-3 rounded-xl border flex items-center justify-between cursor-pointer transition ${
+                              ceoManageDate === dateKey
+                                ? 'bg-[#D8B4FE]/15 border-[#D8B4FE]'
+                                : 'bg-[#0F0C11] border-white/10 hover:border-[#D8B4FE]/40'
+                            }`}
+                          >
+                            <span className="font-bold text-sm text-white">{formatDateBR(dateKey)}</span>
+                            <div className="flex flex-wrap gap-1.5 justify-end">
+                              {slots.map((s) => (
+                                <span
+                                  key={s}
+                                  className="px-2 py-0.5 rounded bg-white/10 text-[11px] text-[#D8B4FE] font-semibold"
+                                >
+                                  {s}
+                                </span>
+                              ))}
+                            </div>
+                          </div>
+                        ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+
+            {/* ==============================================================
+                ABA 2: PEDIDOS DE AGENDAMENTO & CLIENTES
+               ============================================================== */}
+            {ceoTab === 'agendamentos' && (
+              <div className="rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6">
+                <div className="flex flex-wrap items-center justify-between gap-4 mb-6">
+                  <div>
+                    <h2 className="font-editorial text-2xl font-bold text-white">
+                      Solicitações & Horários Marcados
+                    </h2>
+                    <p className="text-xs text-[#C8A2C8]/75">
+                      Confirme os pedidos ou marque como "Concluído" para lançar automaticamente no seu caixa
+                    </p>
+                  </div>
+
+                  <div className="flex flex-wrap gap-2">
+                    {['Todos', 'Aguardando Confirmação', 'Confirmado', 'Concluído', 'Cancelado'].map((st) => (
+                      <button
+                        key={st}
+                        onClick={() => setAgendaStatusFilter(st)}
+                        className={`px-3 py-1.5 rounded-xl text-xs font-bold transition cursor-pointer ${
+                          agendaStatusFilter === st
+                            ? 'bg-[#FF2E93] text-white'
+                            : 'bg-[#0F0C11] text-[#D8B4FE]/80 hover:bg-white/10'
+                        }`}
+                      >
+                        {st}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left border-collapse">
+                    <thead>
+                      <tr className="border-b border-[#D8B4FE]/15 text-[11px] uppercase tracking-wider text-[#C8A2C8]/65">
+                        <th className="py-3 px-3">Data / Hora</th>
+                        <th className="py-3 px-3">Cliente</th>
+                        <th className="py-3 px-3">Procedimento</th>
+                        <th className="py-3 px-3">Valor</th>
+                        <th className="py-3 px-3">Status</th>
+                        <th className="py-3 px-3 text-right">Ações</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-white/5 text-sm">
+                      {filteredAgenda.map((app) => (
+                        <tr key={app.id} className="hover:bg-white/[0.02]">
+                          <td className="py-3.5 px-3 whitespace-nowrap">
+                            <div className="font-bold text-white">{formatDateBR(app.date)}</div>
+                            <div className="text-xs font-bold text-[#FF7A3D]">{app.time}</div>
+                          </td>
+                          <td className="py-3.5 px-3">
+                            <div className="font-bold text-white">{app.clientName}</div>
+                            <a
+                              href={`https://wa.me/55${app.clientPhone.replace(/\D/g, '')}`}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-xs text-emerald-400 hover:underline inline-flex items-center gap-1 mt-0.5"
+                            >
+                              <Phone className="w-3 h-3" /> {app.clientPhone}
+                            </a>
+                          </td>
+                          <td className="py-3.5 px-3">
+                            <div className="font-medium text-[#F8F5FA]">{app.serviceName}</div>
+                            <div className="text-xs text-[#C8A2C8]/70">
+                              {app.addonName} • Formato <span className="text-[#D8B4FE]">{app.shape}</span> ({app.paymentMethod})
+                            </div>
+                          </td>
+                          <td className="py-3.5 px-3 font-bold text-emerald-400">
+                            {formatCurrency(app.total)}
+                          </td>
+                          <td className="py-3.5 px-3">
+                            <span
+                              className={`px-2.5 py-1 rounded-md text-xs font-bold ${
+                                app.status === 'Concluído'
+                                  ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/30'
+                                  : app.status === 'Confirmado'
+                                  ? 'bg-[#D8B4FE]/20 text-[#D8B4FE] border border-[#D8B4FE]/30'
+                                  : app.status === 'Aguardando Confirmação'
+                                  ? 'bg-[#FF7A3D]/20 text-[#FF7A3D] border border-[#FF7A3D]/30'
+                                  : 'bg-rose-500/20 text-rose-300 border border-rose-500/30'
+                              }`}
+                            >
+                              {app.status}
+                            </span>
+                          </td>
+                          <td className="py-3.5 px-3 text-right whitespace-nowrap">
+                            <div className="inline-flex items-center gap-1.5">
+                              {app.status === 'Aguardando Confirmação' && (
+                                <button
+                                  onClick={() => handleUpdateBookingStatus(app.id, 'Confirmado')}
+                                  className="px-2.5 py-1.5 rounded-lg bg-[#D8B4FE] text-[#0F0C11] text-xs font-bold hover:opacity-90 transition cursor-pointer"
+                                >
+                                  Confirmar
+                                </button>
+                              )}
+                              {app.status !== 'Concluído' && app.status !== 'Cancelado' && (
+                                <button
+                                  onClick={() => handleUpdateBookingStatus(app.id, 'Concluído')}
+                                  className="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 hover:bg-emerald-500/30 text-emerald-300 text-xs font-bold transition cursor-pointer"
+                                  title="Concluir e lançar no caixa"
+                                >
+                                  Concluir (Caixa)
+                                </button>
+                              )}
+                              {app.status !== 'Cancelado' && (
+                                <button
+                                  onClick={() => handleUpdateBookingStatus(app.id, 'Cancelado')}
+                                  className="p-1.5 rounded-lg bg-white/5 hover:bg-orange-500/20 text-[#C8A2C8] hover:text-orange-300 transition cursor-pointer"
+                                  title="Cancelar e liberar vaga"
+                                >
+                                  <X className="w-4 h-4" />
+                                </button>
+                              )}
+                              <button
+                                onClick={() => handleDeleteBooking(app.id)}
+                                className="p-1.5 rounded-lg bg-white/5 hover:bg-rose-500/20 text-[#C8A2C8] hover:text-rose-400 transition cursor-pointer"
+                                title="Excluir registro"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+            )}
+
+            {/* ==============================================================
+                ABA 3: PAINEL FINANCEIRO & CAIXA CEO
+               ============================================================== */}
+            {ceoTab === 'financeiro' && (
+              <div className="space-y-6">
+                {/* KPI Cards */}
+                <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                  <div className="rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#C8A2C8]/70 mb-2">
+                      Receita Realizada (Caixa)
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-bold text-white">
+                      {formatCurrency(ceoMetrics.realizedRevenue)}
+                    </div>
+                    <div className="mt-2 text-xs text-emerald-400 flex items-center gap-1">
+                      <ArrowUpRight className="w-3.5 h-3.5" />
+                      {ceoMetrics.completedCount} atendimentos concluídos
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#17121C] border border-emerald-400/25 p-5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#C8A2C8]/70 mb-2">
+                      Lucro Líquido Real
+                    </div>
+                    <div className={`text-2xl sm:text-3xl font-bold ${ceoMetrics.netProfit >= 0 ? 'text-emerald-400' : 'text-rose-400'}`}>
+                      {formatCurrency(ceoMetrics.netProfit)}
+                    </div>
+                    <div className="mt-2 text-xs text-[#C8A2C8]/65">
+                      Descontando insumos e saídas
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#17121C] border border-[#FF7A3D]/25 p-5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#C8A2C8]/70 mb-2">
+                      A Receber (Agendados)
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-bold text-[#FF7A3D]">
+                      {formatCurrency(ceoMetrics.scheduledRevenue)}
+                    </div>
+                    <div className="mt-2 text-xs text-[#C8A2C8]/65">
+                      {ceoMetrics.pendingCount} horários na agenda
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl bg-[#17121C] border border-[#FF2E93]/25 p-5">
+                    <div className="text-xs font-bold uppercase tracking-wider text-[#C8A2C8]/70 mb-2">
+                      Ticket Médio
+                    </div>
+                    <div className="text-2xl sm:text-3xl font-bold text-[#FF2E93]">
+                      {formatCurrency(ceoMetrics.avgTicket)}
+                    </div>
+                    <div className="mt-2 text-xs text-[#D8B4FE]">
+                      Média por atendimento
+                    </div>
+                  </div>
+                </div>
+
+                {/* Meta Mensal */}
+                <div className="rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6">
+                  <div className="flex flex-wrap items-center justify-between gap-4 mb-3">
+                    <div>
+                      <h3 className="font-editorial text-xl font-bold text-white">Meta Mensal do Estúdio</h3>
+                      <p className="text-xs text-[#C8A2C8]/70">Baseada na receita já concluída no caixa</p>
+                    </div>
+                    {isEditingGoal ? (
+                      <div className="flex items-center gap-2">
+                        <input
+                          type="number"
+                          value={tempGoalInput}
+                          onChange={(e) => setTempGoalInput(e.target.value)}
+                          className="w-28 px-3 py-1.5 rounded-lg bg-[#0F0C11] border border-[#FF2E93] text-white text-sm"
+                        />
+                        <button
+                          onClick={() => {
+                            if (Number(tempGoalInput) > 0) setMonthlyGoal(Number(tempGoalInput));
+                            setIsEditingGoal(false);
+                          }}
+                          className="px-3 py-1.5 rounded-lg bg-emerald-600 text-white text-xs font-bold cursor-pointer"
+                        >
+                          Salvar
+                        </button>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => {
+                          setTempGoalInput(String(monthlyGoal));
+                          setIsEditingGoal(true);
+                        }}
+                        className="px-3.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 text-xs text-[#D8B4FE] font-semibold cursor-pointer"
+                      >
+                        Meta: <strong className="text-white">{formatCurrency(monthlyGoal)}</strong> (Alterar)
+                      </button>
+                    )}
+                  </div>
+
+                  <div className="w-full h-3.5 rounded-full bg-[#0F0C11] overflow-hidden p-0.5 border border-white/10">
+                    <div
+                      className="h-full rounded-full bg-gradient-to-r from-[#D8B4FE] via-[#FF2E93] to-[#FF7A3D] transition-all duration-500"
+                      style={{ width: `${ceoMetrics.goalPercentage}%` }}
+                    />
+                  </div>
+                  <div className="flex justify-between text-xs mt-2 text-[#C8A2C8]/80">
+                    <span>Realizado: <strong className="text-white">{formatCurrency(ceoMetrics.realizedRevenue)}</strong> ({ceoMetrics.goalPercentage}%)</span>
+                    <span>Faltam: <strong>{formatCurrency(Math.max(0, monthlyGoal - ceoMetrics.realizedRevenue))}</strong></span>
+                  </div>
+                </div>
+
+                {/* Lançamento Manual de Entradas/Saídas + Gráfico */}
+                <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
+                  {/* Formulário Caixa */}
+                  <form
+                    onSubmit={handleAddCashEntry}
+                    className="lg:col-span-5 rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6 space-y-4 h-fit"
+                  >
+                    <h3 className="font-editorial text-xl font-bold text-white">Lançar Movimentação no Caixa</h3>
+
+                    <div className="grid grid-cols-2 gap-2">
+                      <button
+                        type="button"
+                        onClick={() => setCashType('saida')}
+                        className={`py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                          cashType === 'saida'
+                            ? 'bg-rose-500/20 border-rose-400 text-rose-300'
+                            : 'bg-[#0F0C11] border-white/10 text-[#C8A2C8]'
+                        }`}
+                      >
+                        - Saída / Despesa
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setCashType('entrada')}
+                        className={`py-2.5 rounded-xl text-xs font-bold border transition cursor-pointer ${
+                          cashType === 'entrada'
+                            ? 'bg-emerald-500/20 border-emerald-400 text-emerald-300'
+                            : 'bg-[#0F0C11] border-white/10 text-[#C8A2C8]'
+                        }`}
+                      >
+                        + Entrada Extra
+                      </button>
+                    </div>
+
+                    <div>
+                      <label className="block text-xs font-bold text-[#D8B4FE] mb-1">Descrição</label>
+                      <input
+                        type="text"
+                        required
+                        placeholder={cashType === 'saida' ? 'Ex: Compra de géis e brocas' : 'Ex: Atendimento encaixe'}
+                        value={cashTitle}
+                        onChange={(e) => setCashTitle(e.target.value)}
+                        className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm"
+                      />
+                    </div>
+
+                    <div className="grid grid-cols-2 gap-3">
+                      <div>
+                        <label className="block text-xs font-bold text-[#D8B4FE] mb-1">Valor (R$)</label>
+                        <input
+                          type="number"
+                          step="0.01"
+                          required
+                          placeholder="0,00"
+                          value={cashAmount}
+                          onChange={(e) => setCashAmount(e.target.value)}
+                          className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm"
+                        />
+                      </div>
+                      <div>
+                        <label className="block text-xs font-bold text-[#D8B4FE] mb-1">Categoria</label>
+                        <select
+                          value={cashCategory}
+                          onChange={(e) => setCashCategory(e.target.value)}
+                          className="w-full px-3 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm"
+                        >
+                          <option value="Materiais">Materiais & Géis</option>
+                          <option value="Equipamentos">Equipamentos</option>
+                          <option value="Estúdio">Espaço / Contas</option>
+                          <option value="Atendimento">Atendimento Extra</option>
+                        </select>
+                      </div>
+                    </div>
+
+                    <button
+                      type="submit"
+                      className="w-full py-3 rounded-xl bg-[#FF2E93] hover:bg-[#e02480] text-white font-bold text-sm transition cursor-pointer"
+                    >
+                      Salvar no Caixa
+                    </button>
+                  </form>
+
+                  {/* Histórico de Despesas & Ranking de Serviços */}
+                  <div className="lg:col-span-7 space-y-6">
+                    <div className="rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6">
+                      <h3 className="font-editorial text-xl font-bold text-white mb-4">
+                        Procedimentos Mais Procurados
+                      </h3>
+                      <div className="space-y-3">
+                        {ceoMetrics.serviceBreakdown.map((item) => {
+                          const maxVal = ceoMetrics.serviceBreakdown[0]?.value || 1;
+                          const pct = Math.round((item.value / maxVal) * 100);
+                          return (
+                            <div key={item.name} className="space-y-1">
+                              <div className="flex justify-between text-xs sm:text-sm">
+                                <span className="text-[#F8F5FA] font-medium">{item.name}</span>
+                                <span className="font-bold text-[#D8B4FE]">{formatCurrency(item.value)}</span>
+                              </div>
+                              <div className="w-full h-2.5 rounded-full bg-[#0F0C11] overflow-hidden">
+                                <div
+                                  className="h-full rounded-full bg-gradient-to-r from-[#FF2E93] to-[#FF7A3D]"
+                                  style={{ width: `${pct}%` }}
+                                />
+                              </div>
+                            </div>
+                          );
+                        })}
+                      </div>
+                    </div>
+
+                    <div className="rounded-2xl bg-[#17121C] border border-[#D8B4FE]/20 p-6">
+                      <h3 className="font-editorial text-xl font-bold text-white mb-3">
+                        Despesas & Entradas Extras
+                      </h3>
+                      <div className="space-y-2.5">
+                        {expenses.map((exp) => (
+                          <div
+                            key={exp.id}
+                            className="flex items-center justify-between p-3 rounded-xl bg-[#0F0C11] border border-white/5"
+                          >
+                            <div>
+                              <div className="text-sm font-semibold text-white">{exp.title}</div>
+                              <div className="text-xs text-[#C8A2C8]/65">{exp.category} • {formatDateBR(exp.date)}</div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="font-bold text-rose-400 text-sm">- {formatCurrency(exp.amount)}</span>
+                              <button
+                                onClick={() => setExpenses((prev) => prev.filter((x) => x.id !== exp.id))}
+                                className="text-[#C8A2C8]/50 hover:text-rose-400 cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                        {manualIncome.map((inc) => (
+                          <div
+                            key={inc.id}
+                            className="flex items-center justify-between p-3 rounded-xl bg-[#0F0C11] border border-emerald-500/20"
+                          >
+                            <div>
+                              <div className="text-sm font-semibold text-white">{inc.title}</div>
+                              <div className="text-xs text-[#C8A2C8]/65">{inc.category} • {formatDateBR(inc.date)}</div>
+                            </div>
+                            <div className="flex items-center gap-3">
+                              <span className="font-bold text-emerald-400 text-sm">+ {formatCurrency(inc.amount)}</span>
+                              <button
+                                onClick={() => setManualIncome((prev) => prev.filter((x) => x.id !== inc.id))}
+                                className="text-[#C8A2C8]/50 hover:text-rose-400 cursor-pointer"
+                              >
+                                <Trash2 className="w-4 h-4" />
+                              </button>
+                            </div>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            )}
+          </main>
+        </div>
+      </div>
+    );
+  }
+
+  // ============================================================================
+  // RENDERIZAÇÃO DO SITE PÚBLICO EDITORIAL — ANA CLARA (@nails.anagc)
+  // ============================================================================
+  const filteredServices =
+    activeCategory === 'todos'
+      ? SERVICES_DATA
+      : SERVICES_DATA.filter((s) => s.category === activeCategory);
+
+  return (
+    <div className="min-h-screen bg-[#0F0C11] text-[#F8F5FA] font-clean selection:bg-[#FF2E93] selection:text-white overflow-x-hidden">
+      <style>{`
+        @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=DM+Sans:wght@400;500;600;700&display=swap');
+        .font-editorial { font-family: 'Cormorant Garamond', serif; }
+        .font-clean { font-family: 'DM Sans', sans-serif; }
+
+        .anagc-bg {
+          background-color: #0F0C11;
+          background-image:
+            radial-gradient(circle at 12% 10%, rgba(216, 180, 254, 0.08) 0%, transparent 38%),
+            radial-gradient(circle at 88% 22%, rgba(255, 46, 147, 0.08) 0%, transparent 40%),
+            url("data:image/svg+xml,%3Csvg width='140' height='140' viewBox='0 0 140 140' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='%23C8A2C8' fill-opacity='0.038'%3E%3Cpath d='M28 20c5-3 13-2 16 4 3 5 1 12-5 15-6 2-13-1-15-7-2-5 0-9 4-12zm64 14c6-2 13 1 15 7 2 6-1 13-7 14-6 2-12-2-14-8-1-5 1-10 6-13zM20 88c6-4 14-1 17 5 3 6 0 13-6 15-6 2-13-1-15-7-2-5 0-10 4-13zm80 9c5-3 13-2 16 4 3 6 1 13-5 15-6 2-13-1-15-7-1-5 0-9 4-12zM60 60c5-2 11 0 13 5 2 5 0 11-5 13-5 2-11 0-13-5-2-5 0-11 5-13z'/%3E%3C/g%3E%3C/svg%3E");
+        }
+
+        .editorial-card {
+          background: linear-gradient(160deg, #19131F 0%, #130F17 100%);
+          box-shadow: 0 18px 40px -15px rgba(0, 0, 0, 0.75);
+        }
+      `}</style>
+
+      <div className="anagc-bg">
+        {/* ==================================================================
+            CABEÇALHO EDITORIAL
+           ================================================================== */}
+        <header className="sticky top-0 z-40 bg-[#0F0C11]/90 backdrop-blur-md border-b border-[#D8B4FE]/15">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-4 flex items-center justify-between">
+            <button
+              onClick={handleLogoSecretClick}
+              className="text-left focus:outline-none cursor-pointer group"
+              title="Ana Clara • Nail Designer"
+            >
+              <div className="font-editorial text-2xl sm:text-3xl font-bold tracking-wide text-white group-hover:text-[#D8B4FE] transition">
+                Ana Clara
+              </div>
+              <div className="text-[10px] uppercase tracking-[0.22em] text-[#FF7A3D] font-bold">
+                Nail Designer • Apucarana
+              </div>
+            </button>
+
+            <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-[#D8B4FE]/85">
+              <a href="#sobre" className="hover:text-[#FF2E93] transition">Quem Sou Eu</a>
+              <a href="#catalogo" className="hover:text-[#FF2E93] transition">Catálogo & Valores</a>
+              <a href="#formatos" className="hover:text-[#FF2E93] transition">Formatos</a>
+              <a href="#pagamentos" className="hover:text-[#FF2E93] transition">Local & Pagamento</a>
+            </nav>
+
+            <div className="flex items-center gap-2.5">
+              <a
+                href="https://instagram.com/nails.anagc"
+                target="_blank"
+                rel="noreferrer"
+                className="p-2.5 rounded-full bg-white/5 hover:bg-[#FF2E93]/20 border border-[#D8B4FE]/20 text-[#D8B4FE] hover:text-[#FF2E93] transition"
+                aria-label="Instagram @nails.anagc"
+              >
+                <Instagram className="w-4 h-4" />
+              </a>
+              <a
+                href="#agendamento"
+                className="px-5 py-2.5 rounded-full bg-[#FF2E93] hover:bg-[#e02480] text-white text-xs sm:text-sm font-bold shadow-lg shadow-[#FF2E93]/25 transition"
+              >
+                Agendar Horário
+              </a>
+            </div>
+          </div>
+        </header>
+
+        {/* ==================================================================
+            HERO SECTION AUTORAL (@nails.anagc)
+           ================================================================== */}
+        <section className="max-w-6xl mx-auto px-4 sm:px-6 pt-12 pb-16 lg:py-20">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+            <div className="lg:col-span-7 space-y-6 text-center lg:text-left">
+              <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#19131F] border border-[#D8B4FE]/25 text-xs font-semibold text-[#D8B4FE]">
+                <MapPin className="w-3.5 h-3.5 text-[#FF7A3D]" />
+                <span>Apucarana, PR • Atendimento próximo à UTFPR</span>
+              </div>
+
+              <h1 className="font-editorial text-4xl sm:text-6xl font-bold leading-[1.08] text-white">
+                Seu novo vício em{' '}
+                <span className="italic text-[#FF2E93]">unhas artísticas</span>{' '}
+                & estilo <span className="text-[#FF7A3D]">anti-básico.</span>
+              </h1>
+
+              <p className="text-base sm:text-lg text-[#C8A2C8]/90 max-w-xl mx-auto lg:mx-0 leading-relaxed">
+                Prazer, sou a <strong className="text-white">Ana Clara</strong> — mas pode me chamar de{' '}
+                <span className="text-[#D8B4FE] font-semibold">nail favorita</span>. Meu foco é entregar
+                naturalidade, resistência e durabilidade, sem deixar de lado os detalhes que tornam cada trabalho único.
+              </p>
+
+              <div className="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-3.5 pt-2">
+                <a
+                  href="#agendamento"
+                  className="w-full sm:w-auto px-8 py-4 rounded-full bg-[#FF2E93] hover:bg-[#e02480] text-white font-bold text-sm sm:text-base shadow-xl shadow-[#FF2E93]/30 flex items-center justify-center gap-2 transition"
+                >
+                  <Calendar className="w-4 h-4" />
+                  Ver Horários Disponíveis
+                </a>
+
+                <a
+                  href="#catalogo"
+                  className="w-full sm:w-auto px-7 py-4 rounded-full bg-[#19131F] hover:bg-[#221a2a] border border-[#D8B4FE]/30 text-[#D8B4FE] font-bold text-sm sm:text-base flex items-center justify-center gap-2 transition"
+                >
+                  Tabela de Valores
+                </a>
+              </div>
+            </div>
+
+            {/* Card Editorial de Apresentação */}
+            <div className="lg:col-span-5">
+              <Editorial3DCard className="rounded-3xl editorial-card border border-[#D8B4FE]/25 p-6 sm:p-8">
+                <div className="flex items-center justify-between pb-5 mb-5 border-b border-white/10">
+                  <div>
+                    <div className="font-editorial text-2xl font-bold text-white">@nails.anagc</div>
+                    <div className="text-xs text-[#FF7A3D] font-semibold mt-0.5">
+                      Alongamentos • Esmaltação em Gel • Banho em Gel
+                    </div>
+                  </div>
+                  <span className="px-3 py-1 rounded-full bg-[#D8B4FE]/15 text-[#D8B4FE] text-xs font-bold">
+                    Apucarana - PR
+                  </span>
+                </div>
+
+                <div className="space-y-3 mb-6">
+                  <div className="p-4 rounded-2xl bg-[#0F0C11] border border-[#FF2E93]/30 flex items-center justify-between">
+                    <div>
+                      <span className="text-[10px] font-bold uppercase tracking-widest text-[#FF2E93]">Carro-chefe</span>
+                      <div className="font-bold text-white text-base">Fibra de Vidro</div>
+                      <div className="text-xs text-[#C8A2C8]/70">Manutenção de 15 a 25 dias (R$ 90)</div>
+                    </div>
+                    <div className="text-right">
+                      <div className="text-xl font-bold text-[#D8B4FE]">R$ 140</div>
+                      <div className="text-[11px] text-[#FF7A3D]">até 3x sem juros</div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-2 gap-3">
+                    <div className="p-3.5 rounded-2xl bg-[#0F0C11] border border-white/10">
+                      <div className="text-xs text-[#C8A2C8]">Banho em Gel</div>
+                      <div className="font-bold text-white text-lg mt-0.5">R$ 80,00</div>
+                    </div>
+                    <div className="p-3.5 rounded-2xl bg-[#0F0C11] border border-white/10">
+                      <div className="text-xs text-[#C8A2C8]">Esmaltação em Gel</div>
+                      <div className="font-bold text-white text-lg mt-0.5">R$ 60,00</div>
+                    </div>
+                  </div>
+                </div>
+
+                <div className="flex items-center justify-between text-xs text-[#C8A2C8]/80">
+                  <span className="flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-emerald-400" />
+                    (43) 99632-4167
+                  </span>
+                  <a href="#agendamento" className="text-[#FF2E93] font-bold hover:underline">
+                    Agendar agora →
+                  </a>
+                </div>
+              </Editorial3DCard>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            QUEM SOU EU E O QUE EU FAÇO
+           ================================================================== */}
+        <section id="sobre" className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div className="rounded-3xl editorial-card border border-[#D8B4FE]/20 p-6 sm:p-10">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+              <div className="lg:col-span-5 space-y-4">
+                <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF7A3D]">
+                  Quem sou eu e o que eu faço
+                </span>
+                <h2 className="font-editorial text-3xl sm:text-4xl font-bold text-white leading-tight">
+                  Preservo a saúde das suas <span className="italic text-[#D8B4FE]">unhas naturais</span> em cada atendimento.
+                </h2>
+                <p className="text-sm text-[#C8A2C8]/85 leading-relaxed">
+                  Em outubro completei 1 ano nessa profissão que virou uma das minhas formas favoritas de expressar
+                  criatividade. Foi com muito treino e dedicação que venho aprimorando minhas técnicas para entregar
+                  unhas resistentes e nail art do jeitinho que você quiser.
+                </p>
+              </div>
+
+              <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4">
+                {[
+                  {
+                    icon: ShieldCheck,
+                    title: 'Saúde da Lâmina Natural',
+                    desc: 'Preparação cuidadosa e remoção técnica sem desgastar ou enfraquecer suas unhas.'
+                  },
+                  {
+                    icon: Sparkles,
+                    title: 'Nail Art Personalizada',
+                    desc: 'Do minimalista ao anti-básico: francesinha, encapsulada, pedrarias e arte à mão livre.'
+                  },
+                  {
+                    icon: Award,
+                    title: 'Acabamento & Resistência',
+                    desc: 'Estrutura nivelada na Fibra de Vidro, Molde F1, Tips ou Banho em Gel.'
+                  },
+                  {
+                    icon: Heart,
+                    title: 'Atendimento em Apucarana',
+                    desc: 'Horário marcado com atenção exclusiva perto da UTFPR.'
+                  }
+                ].map((item) => {
+                  const Icon = item.icon;
+                  return (
+                    <div key={item.title} className="p-5 rounded-2xl bg-[#0F0C11] border border-white/10">
+                      <Icon className="w-5 h-5 text-[#FF2E93] mb-2.5" />
+                      <h3 className="font-bold text-white text-base mb-1">{item.title}</h3>
+                      <p className="text-xs text-[#C8A2C8]/75 leading-relaxed">{item.desc}</p>
+                    </div>
+                  );
+                })}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            CATÁLOGO & TABELA OFICIAL DE VALORES
+           ================================================================== */}
+        <section id="catalogo" className="max-w-6xl mx-auto px-4 sm:px-6 py-14">
+          <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF2E93]">
+              Catálogo Oficial
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-5xl font-bold text-white">
+              Procedimentos & Valores
+            </h2>
+            <p className="text-sm text-[#C8A2C8]/80">
+              Toque em "Agendar este" para escolher sua data e horário na agenda
+            </p>
+          </div>
+
+          {/* Filtros */}
+          <div className="flex flex-wrap justify-center gap-2 mb-8">
+            {[
+              { id: 'todos', label: 'Todos' },
+              { id: 'alongamento', label: 'Alongamento & Esmaltação' },
+              { id: 'manutencao', label: 'Manutenção (15 a 25 dias)' },
+              { id: 'adicionais', label: 'Serviços Adicionais' }
+            ].map((cat) => (
+              <button
+                key={cat.id}
+                onClick={() => setActiveCategory(cat.id)}
+                className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition cursor-pointer ${
+                  activeCategory === cat.id
+                    ? 'bg-[#D8B4FE] text-[#0F0C11]'
+                    : 'bg-[#19131F] text-[#D8B4FE] border border-[#D8B4FE]/20 hover:border-[#FF2E93]'
+                }`}
+              >
+                {cat.label}
+              </button>
+            ))}
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            {filteredServices.map((srv) => (
+              <Editorial3DCard
+                key={srv.id}
+                className={`rounded-2xl editorial-card p-6 border flex flex-col justify-between transition ${
+                  srv.popular ? 'border-[#FF2E93]/45' : 'border-white/10 hover:border-[#D8B4FE]/40'
+                }`}
+              >
+                <div>
+                  <div className="flex items-start justify-between gap-2 mb-2.5">
+                    <h3 className="font-editorial text-2xl font-bold text-white leading-snug">{srv.name}</h3>
+                    {srv.popular && (
+                      <span className="px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase bg-[#FF2E93] text-white shrink-0">
+                        Favorito
+                      </span>
+                    )}
+                  </div>
+                  <p className="text-xs sm:text-sm text-[#C8A2C8]/80 leading-relaxed mb-5">
+                    {srv.description}
+                  </p>
+                </div>
+
+                <div>
+                  <div className="flex items-center justify-between pt-4 border-t border-white/10 mb-4">
+                    <div>
+                      <div className="text-2xl font-bold text-[#D8B4FE]">{formatCurrency(srv.price)}</div>
+                      <div className="text-[11px] text-[#C8A2C8]/65">Duração média: {srv.duration}</div>
+                    </div>
+                    <button
+                      onClick={() => handleSelectServiceAndScroll(srv.id)}
+                      className="px-4 py-2.5 rounded-xl bg-[#FF2E93] hover:bg-[#e02480] text-white text-xs font-bold transition cursor-pointer"
+                    >
+                      Agendar este
+                    </button>
+                  </div>
+                </div>
+              </Editorial3DCard>
+            ))}
+          </div>
+
+          {/* Nail Art & Decorações */}
+          <div className="mt-8 rounded-2xl editorial-card border border-[#FF7A3D]/30 p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-4">
+            <div className="space-y-2">
+              <div className="text-xs font-bold uppercase tracking-widest text-[#FF7A3D]">
+                Nail Art e Decorações
+              </div>
+              <div className="flex flex-wrap gap-3 text-sm">
+                <span className="px-3.5 py-1.5 rounded-xl bg-[#0F0C11] border border-white/10">
+                  Nail art simples: <strong className="text-[#D8B4FE]">R$ 15,00</strong>
+                </span>
+                <span className="px-3.5 py-1.5 rounded-xl bg-[#0F0C11] border border-white/10">
+                  Nail art detalhada: <strong className="text-[#D8B4FE]">R$ 20,00</strong>
+                </span>
+              </div>
+            </div>
+            <p className="text-xs text-[#C8A2C8]/80 max-w-md italic">
+              "Dúvidas referente a sua nail art, orçamentos ou outro procedimento, consultar no momento do agendamento."
+            </p>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            FORMATOS DE UNHA (CARDS 3D INTERATIVOS)
+           ================================================================== */}
+        <section id="formatos" className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF7A3D]">
+              Escolha seu Estilo
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-5xl font-bold text-white">
+              Formatos Disponíveis
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {NAIL_SHAPES.map((shape) => {
+              const isSelected = selectedShape === shape.id;
+              return (
+                <Editorial3DCard
+                  key={shape.id}
+                  onClick={() => setSelectedShape(shape.id)}
+                  className={`rounded-3xl editorial-card p-6 border text-center cursor-pointer transition ${
+                    isSelected
+                      ? 'border-[#FF2E93] ring-2 ring-[#FF2E93]/30'
+                      : 'border-white/10 hover:border-[#D8B4FE]/40'
+                  }`}
+                >
+                  <div className="mb-3">
+                    <NailShapePreview shapeId={shape.id} active={isSelected} />
+                  </div>
+                  <span className="inline-block px-2.5 py-0.5 rounded-full text-[10px] font-bold uppercase tracking-wider bg-white/5 text-[#D8B4FE] mb-2">
+                    {shape.tag}
+                  </span>
+                  <h3 className="font-editorial text-2xl font-bold text-white mb-2">{shape.name}</h3>
+                  <p className="text-xs text-[#C8A2C8]/75 leading-relaxed mb-4">{shape.desc}</p>
+                  <div
+                    className={`py-2 px-3 rounded-xl text-xs font-bold ${
+                      isSelected ? 'bg-[#FF2E93] text-white' : 'bg-[#0F0C11] text-[#D8B4FE]'
+                    }`}
+                  >
+                    {isSelected ? '✓ Selecionado' : 'Escolher formato'}
+                  </div>
+                </Editorial3DCard>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* ==================================================================
+            CALENDÁRIO DE AGENDAMENTO (SOMENTE HORÁRIOS ABERTOS PELA ANA)
+           ================================================================== */}
+        <section id="agendamento" className="max-w-6xl mx-auto px-4 sm:px-6 py-16">
+          <div className="text-center max-w-xl mx-auto mb-10 space-y-2">
+            <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF2E93]">
+              Agenda da Ana Clara
+            </span>
+            <h2 className="font-editorial text-3xl sm:text-5xl font-bold text-white">
+              Agende seu Horário
+            </h2>
+            <p className="text-sm text-[#C8A2C8]/80">
+              Os pontos lilás indicam os dias com horários abertos pela Ana. Escolha o dia e o horário livre abaixo.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            {/* Calendário + Horários Manuais */}
+            <div className="lg:col-span-7 rounded-3xl editorial-card border border-[#D8B4FE]/25 p-6 sm:p-8 space-y-6">
+              <div className="flex items-center justify-between">
+                <div>
+                  <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-white capitalize">
+                    {currentMonth.toLocaleDateString('pt-BR', { month: 'long', year: 'numeric' })}
+                  </h3>
+                  <p className="text-xs text-[#C8A2C8]/70">Selecione uma data marcada para ver os horários</p>
+                </div>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() - 1, 1))
+                    }
+                    className="p-2.5 rounded-xl bg-[#0F0C11] hover:bg-white/10 border border-white/10 text-white transition cursor-pointer"
+                    aria-label="Mês anterior"
+                  >
+                    <ChevronLeft className="w-5 h-5" />
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() =>
+                      setCurrentMonth(new Date(currentMonth.getFullYear(), currentMonth.getMonth() + 1, 1))
+                    }
+                    className="p-2.5 rounded-xl bg-[#0F0C11] hover:bg-white/10 border border-white/10 text-white transition cursor-pointer"
+                    aria-label="Próximo mês"
+                  >
+                    <ChevronRight className="w-5 h-5" />
+                  </button>
+                </div>
+              </div>
+
+              {/* Dias da semana */}
+              <div className="grid grid-cols-7 gap-1.5 text-center text-xs font-bold text-[#C8A2C8]/70 uppercase">
+                {['Dom', 'Seg', 'Ter', 'Qua', 'Qui', 'Sex', 'Sáb'].map((d) => (
+                  <div key={d} className="py-1">{d}</div>
+                ))}
+              </div>
+
+              {/* Grade de dias */}
+              <div className="grid grid-cols-7 gap-1.5 sm:gap-2">
+                {calendarDays.map((dateObj, idx) => {
+                  if (!dateObj) return <div key={`empty-${idx}`} />;
+                  const iso = formatDateISO(dateObj);
+                  const isPast = iso < todayISO;
+                  const isSelected = selectedDate === iso;
+
+                  // Verifica quantos horários a Ana abriu manualmente neste dia e quantos ainda estão livres
+                  const dayManualSlots = manualSlots[iso] || [];
+                  const dayBooked = appointments
+                    .filter((a) => a.date === iso && a.status !== 'Cancelado')
+                    .map((a) => a.time);
+                  const freeCount = dayManualSlots.filter((t) => !dayBooked.includes(t)).length;
+
+                  return (
+                    <button
+                      key={iso}
+                      type="button"
+                      disabled={isPast}
+                      onClick={() => {
+                        setSelectedDate(iso);
+                        setSelectedTime('');
+                      }}
+                      className={`relative aspect-square rounded-2xl flex flex-col items-center justify-center text-sm font-bold transition ${
+                        isPast
+                          ? 'opacity-25 cursor-not-allowed bg-black/20 text-[#C8A2C8]/40'
+                          : isSelected
+                          ? 'bg-[#FF2E93] text-white shadow-lg shadow-[#FF2E93]/35 scale-105 cursor-pointer'
+                          : freeCount > 0
+                          ? 'bg-[#0F0C11] hover:border-[#FF2E93] border border-[#D8B4FE]/40 text-white cursor-pointer'
+                          : 'bg-[#0F0C11]/60 border border-white/5 text-[#C8A2C8]/50 hover:border-white/20 cursor-pointer'
+                      }`}
+                    >
+                      <span>{dateObj.getDate()}</span>
+                      {!isPast && freeCount > 0 && (
+                        <span
+                          className={`mt-1 w-1.5 h-1.5 rounded-full ${
+                            isSelected ? 'bg-white' : 'bg-[#D8B4FE]'
+                          }`}
+                        />
+                      )}
+                    </button>
+                  );
+                })}
+              </div>
+
+              {/* Horários Disponíveis na Data Selecionada */}
+              <div className="pt-5 border-t border-white/10">
+                <div className="flex items-center justify-between mb-3">
+                  <label className="text-sm font-bold text-white flex items-center gap-2">
+                    <Clock className="w-4 h-4 text-[#FF7A3D]" />
+                    Horários abertos para {formatDateBR(selectedDate)}:
+                  </label>
+                </div>
+
+                {availableSlotsForClient.length === 0 ? (
+                  <div className="p-5 rounded-2xl bg-[#0F0C11] border border-[#D8B4FE]/20 text-center space-y-3">
+                    <p className="text-xs sm:text-sm text-[#C8A2C8]/85">
+                      A Ana ainda não abriu horários livres para o dia <strong>{formatDateBR(selectedDate)}</strong> (ou todas as vagas já foram preenchidas).
+                    </p>
+                    <div className="flex flex-wrap justify-center gap-2">
+                      <a
+                        href={`https://wa.me/5543996324167?text=${encodeURIComponent(
+                          `Oi Ana! Vi no seu site e gostaria de saber se tem algum encaixe para o dia ${formatDateBR(selectedDate)} ✨`
+                        )}`}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold transition"
+                      >
+                        <MessageCircle className="w-3.5 h-3.5" />
+                        Pedir encaixe no WhatsApp
+                      </a>
+                    </div>
+                  </div>
+                ) : (
+                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                    {openSlotsForSelectedDate.map((slot) => {
+                      const isTaken = reservedTimesForSelectedDate.includes(slot);
+                      const isChosen = selectedTime === slot;
+                      return (
+                        <button
+                          key={slot}
+                          type="button"
+                          disabled={isTaken}
+                          onClick={() => setSelectedTime(slot)}
+                          className={`py-3 px-3 rounded-xl text-sm font-bold border transition ${
+                            isTaken
+                              ? 'bg-black/40 border-white/5 text-[#C8A2C8]/30 line-through cursor-not-allowed'
+                              : isChosen
+                              ? 'bg-[#D8B4FE] border-[#D8B4FE] text-[#0F0C11] shadow-md cursor-pointer'
+                              : 'bg-[#0F0C11] border-[#D8B4FE]/30 hover:border-[#FF2E93] text-white cursor-pointer'
+                          }`}
+                        >
+                          <div>{slot}</div>
+                          <div className="text-[10px] font-normal mt-0.5">
+                            {isTaken ? 'Reservado' : 'Disponível'}
+                          </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+              </div>
+            </div>
+
+            {/* Formulário de Solicitação */}
+            <form
+              onSubmit={handleConfirmBooking}
+              className="lg:col-span-5 rounded-3xl editorial-card border border-[#FF2E93]/35 p-6 sm:p-8 space-y-5"
+            >
+              <h3 className="font-editorial text-2xl sm:text-3xl font-bold text-white">
+                Seus Dados & Procedimento
+              </h3>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#D8B4FE] mb-1.5">
+                  Procedimento
+                </label>
+                <select
+                  value={selectedServiceId}
+                  onChange={(e) => setSelectedServiceId(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                >
+                  {SERVICES_DATA.map((s) => (
+                    <option key={s.id} value={s.id}>
+                      {s.name} — {formatCurrency(s.price)}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold uppercase tracking-wider text-[#D8B4FE] mb-1.5">
+                  Nail Art / Decoração
+                </label>
+                <select
+                  value={selectedAddonId}
+                  onChange={(e) => setSelectedAddonId(e.target.value)}
+                  className="w-full px-4 py-3 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                >
+                  {NAIL_ART_ADDONS.map((a) => (
+                    <option key={a.id} value={a.id}>
+                      {a.name}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#D8B4FE] mb-1.5">
+                    Formato
+                  </label>
+                  <select
+                    value={selectedShape}
+                    onChange={(e) => setSelectedShape(e.target.value)}
+                    className="w-full px-3.5 py-3 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm"
+                  >
+                    {NAIL_SHAPES.map((sh) => (
+                      <option key={sh.id} value={sh.id}>{sh.name}</option>
+                    ))}
+                  </select>
+                </div>
+
+                <div>
+                  <label className="block text-xs font-bold uppercase tracking-wider text-[#D8B4FE] mb-1.5">
+                    Pagamento
+                  </label>
+                  <select
+                    value={selectedPayment}
+                    onChange={(e) => setSelectedPayment(e.target.value)}
+                    className="w-full px-3.5 py-3 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm"
+                  >
+                    <option value="Pix">Pix</option>
+                    <option value="Dinheiro">Dinheiro</option>
+                    <option value="Cartão Crédito (1x)">Cartão Crédito (1x)</option>
+                    <option value="Cartão Crédito (2x)">Cartão Crédito (2x)</option>
+                    <option value="Cartão Crédito (3x)">Cartão Crédito (3x)</option>
+                  </select>
+                </div>
+              </div>
+
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-bold text-[#D8B4FE] mb-1">Seu Nome *</label>
+                  <input
+                    type="text"
+                    required
+                    placeholder="Como prefere ser chamada"
+                    value={clientName}
+                    onChange={(e) => setClientName(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                  />
+                </div>
+                <div>
+                  <label className="block text-xs font-bold text-[#D8B4FE] mb-1">Seu WhatsApp *</label>
+                  <input
+                    type="tel"
+                    required
+                    placeholder="(43) 99999-9999"
+                    value={clientPhone}
+                    onChange={(e) => setClientPhone(e.target.value)}
+                    className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label className="block text-xs font-bold text-[#D8B4FE] mb-1">
+                  Observações / Ideia de Nail Art (Opcional)
+                </label>
+                <input
+                  type="text"
+                  placeholder="Ex: Quero cor lilás, francesinha ou referência..."
+                  value={clientNotes}
+                  onChange={(e) => setClientNotes(e.target.value)}
+                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/25 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                />
+              </div>
+
+              <div className="p-4 rounded-2xl bg-[#0F0C11] border border-[#D8B4FE]/25 flex items-center justify-between">
+                <div>
+                  <div className="text-xs text-[#C8A2C8]">Valor Total</div>
+                  <div className="text-2xl font-bold text-white">{formatCurrency(bookingTotal)}</div>
+                </div>
+                <div className="text-right text-xs text-[#FF7A3D] font-bold">
+                  ou até 3x de {formatCurrency(installment3x)}
+                  <div className="text-[10px] text-[#C8A2C8]/65 font-normal">sem juros no cartão</div>
+                </div>
+              </div>
+
+              {bookingError && (
+                <div className="p-3 rounded-xl bg-rose-500/15 border border-rose-400/40 text-rose-200 text-xs flex items-center gap-2">
+                  <AlertCircle className="w-4 h-4 shrink-0" />
+                  <span>{bookingError}</span>
+                </div>
+              )}
+
+              <button
+                type="submit"
+                className="w-full py-4 rounded-2xl bg-[#FF2E93] hover:bg-[#e02480] text-white font-bold text-sm sm:text-base shadow-lg shadow-[#FF2E93]/30 transition cursor-pointer"
+              >
+                Solicitar Horário
+              </button>
+            </form>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            FORMAS DE PAGAMENTO & LOCALIZAÇÃO
+           ================================================================== */}
+        <section id="pagamentos" className="max-w-6xl mx-auto px-4 sm:px-6 py-12">
+          <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="rounded-3xl editorial-card border border-white/10 p-6 sm:p-8 space-y-5">
+              <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF2E93]">
+                Facilidades
+              </span>
+              <h3 className="font-editorial text-3xl font-bold text-white">Formas de Pagamento</h3>
+
+              <div className="space-y-3">
+                <div className="p-4 rounded-2xl bg-[#0F0C11] border border-white/10 flex items-center gap-4">
+                  <QrCode className="w-6 h-6 text-emerald-400 shrink-0" />
+                  <div>
+                    <div className="font-bold text-white text-sm">Pix</div>
+                    <div className="text-xs text-[#C8A2C8]/70">Pagamento rápido no atendimento</div>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#0F0C11] border border-white/10 flex items-center gap-4">
+                  <Wallet className="w-6 h-6 text-[#D8B4FE] shrink-0" />
+                  <div>
+                    <div className="font-bold text-white text-sm">Dinheiro</div>
+                    <div className="text-xs text-[#C8A2C8]/70">Aceito presencialmente</div>
+                  </div>
+                </div>
+
+                <div className="p-4 rounded-2xl bg-[#0F0C11] border border-[#FF7A3D]/30 flex items-center gap-4">
+                  <CreditCard className="w-6 h-6 text-[#FF7A3D] shrink-0" />
+                  <div>
+                    <div className="font-bold text-white text-sm">Cartão Aproximação (Visa, Mastercard e Elo)</div>
+                    <div className="text-xs text-[#FF7A3D] font-bold">No crédito até 3x sem juros</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div className="rounded-3xl editorial-card border border-white/10 p-6 sm:p-8 flex flex-col justify-between space-y-6">
+              <div className="space-y-4">
+                <span className="text-xs font-bold uppercase tracking-[0.22em] text-[#FF7A3D]">
+                  Localização & Contato
+                </span>
+                <h3 className="font-editorial text-3xl font-bold text-white">Apucarana, Paraná</h3>
+                <p className="text-sm text-[#C8A2C8]/85 leading-relaxed">
+                  Atendimento com hora marcada <strong className="text-white">próximo à UTFPR</strong>.
+                  O endereço exato é enviado assim que confirmarmos o seu horário pelo WhatsApp.
+                </p>
+
+                <div className="p-4 rounded-2xl bg-[#0F0C11] border border-white/10 space-y-2 text-sm">
+                  <div className="flex items-center gap-2.5">
+                    <MapPin className="w-4 h-4 text-[#FF7A3D]" />
+                    <span>Próximo à UTFPR • Apucarana - PR</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <Phone className="w-4 h-4 text-emerald-400" />
+                    <span>(43) 99632-4167</span>
+                  </div>
+                  <div className="flex items-center gap-2.5">
+                    <Instagram className="w-4 h-4 text-[#FF2E93]" />
+                    <span>@nails.anagc</span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex flex-col sm:flex-row gap-3">
+                <a
+                  href="https://wa.me/5543996324167"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 py-3.5 px-5 rounded-2xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  WhatsApp (43) 99632-4167
+                </a>
+
+                <a
+                  href="https://instagram.com/nails.anagc"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="flex-1 py-3.5 px-5 rounded-2xl bg-[#D8B4FE] hover:bg-[#c69bf8] text-[#0F0C11] font-bold text-sm flex items-center justify-center gap-2 transition"
+                >
+                  <Instagram className="w-4 h-4" />
+                  @nails.anagc
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* ==================================================================
+            RODAPÉ DISCRETO COM ACESSO CEO
+           ================================================================== */}
+        <footer className="border-t border-white/10 bg-[#0B080D] mt-12">
+          <div className="max-w-6xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-[#C8A2C8]/60">
+            <div>
+              <strong className="font-editorial text-base text-white">Ana Clara</strong> • Nail Designer em Apucarana, PR
+            </div>
+
+            <div className="flex items-center gap-4">
+              <span>© {new Date().getFullYear()} @nails.anagc</span>
+              <button
+                onClick={() => setShowCeoLogin(true)}
+                className="p-2 rounded-lg hover:bg-white/5 text-[#C8A2C8]/30 hover:text-[#D8B4FE] transition cursor-pointer"
+                title="Acesso Administrativo"
+                aria-label="Acesso Administrativo"
+              >
+                <Lock className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+        </footer>
+
+        {/* ==================================================================
+            MODAL DE SOLICITAÇÃO ENVIADA
+           ================================================================== */}
+        {confirmedReceipt && (
+          <div className="fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="max-w-md w-full rounded-3xl editorial-card border border-[#FF2E93]/50 p-6 sm:p-8 relative">
+              <button
+                onClick={() => setConfirmedReceipt(null)}
+                className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <div className="w-12 h-12 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 flex items-center justify-center mx-auto mb-4 text-emerald-400">
+                <CheckCircle2 className="w-7 h-7" />
+              </div>
+
+              <h3 className="font-editorial text-2xl font-bold text-center text-white mb-1">
+                Pedido Registrado!
+              </h3>
+              <p className="text-xs text-center text-[#C8A2C8]/80 mb-5">
+                Agora é só enviar o resumo no WhatsApp da Ana para confirmar seu horário.
+              </p>
+
+              <div className="p-4 rounded-2xl bg-[#0F0C11] border border-white/10 space-y-2 text-sm mb-6">
+                <div className="flex justify-between">
+                  <span className="text-[#C8A2C8]/70">Cliente:</span>
+                  <span className="font-bold text-white">{confirmedReceipt.clientName}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#C8A2C8]/70">Data & Hora:</span>
+                  <span className="font-bold text-[#FF7A3D]">
+                    {formatDateBR(confirmedReceipt.date)} às {confirmedReceipt.time}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#C8A2C8]/70">Serviço:</span>
+                  <span className="font-semibold text-white">{confirmedReceipt.serviceName}</span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-[#C8A2C8]/70">Formato / Art:</span>
+                  <span className="text-[#D8B4FE]">{confirmedReceipt.shape} • {confirmedReceipt.addonName}</span>
+                </div>
+                <div className="flex justify-between pt-2 border-t border-white/10">
+                  <span className="text-[#C8A2C8]/70">Total ({confirmedReceipt.paymentMethod}):</span>
+                  <span className="font-bold text-emerald-400">{formatCurrency(confirmedReceipt.total)}</span>
+                </div>
+              </div>
+
+              <div className="space-y-2.5">
+                <a
+                  href={buildWhatsAppLink(confirmedReceipt)}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-sm flex items-center justify-center gap-2 transition"
+                >
+                  <MessageCircle className="w-5 h-5" />
+                  Confirmar no WhatsApp da Ana
+                </a>
+
+                <button
+                  onClick={() => setConfirmedReceipt(null)}
+                  className="w-full py-2.5 rounded-xl bg-white/5 hover:bg-white/10 text-[#C8A2C8] text-xs font-semibold cursor-pointer"
+                >
+                  Fechar
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+
+        {/* ==================================================================
+            MODAL SECRETO DE ACESSO CEO
+           ================================================================== */}
+        {showCeoLogin && (
+          <div className="fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
+            <div className="max-w-sm w-full rounded-3xl editorial-card border border-[#D8B4FE]/35 p-6 sm:p-8 relative">
+              <button
+                onClick={() => {
+                  setShowCeoLogin(false);
+                  setCeoLoginError('');
+                }}
+                className="absolute top-4 right-4 p-2 rounded-full bg-white/10 hover:bg-white/20 text-white cursor-pointer"
+              >
+                <X className="w-4 h-4" />
+              </button>
+
+              <h3 className="font-editorial text-2xl font-bold text-center text-white mb-1">
+                Área Restrita • Ana Clara
+              </h3>
+              <p className="text-xs text-center text-[#C8A2C8]/70 mb-5">
+                Gerenciamento manual de agenda e financeiro
+              </p>
+
+              <form onSubmit={handleCeoLoginSubmit} className="space-y-4">
+                <div>
+                  <label className="block text-xs font-bold text-[#D8B4FE] mb-1">Senha</label>
+                  <input
+                    type="password"
+                    placeholder="Digite a senha de acesso..."
+                    value={ceoPasswordInput}
+                    onChange={(e) => setCeoPasswordInput(e.target.value)}
+                    className="w-full px-4 py-3 rounded-xl bg-[#0F0C11] border border-[#D8B4FE]/30 text-white text-sm focus:outline-none focus:border-[#FF2E93]"
+                    autoFocus
+                  />
+                </div>
+
+                {ceoLoginError && (
+                  <p className="text-xs text-rose-400 text-center">{ceoLoginError}</p>
+                )}
+
+                <button
+                  type="submit"
+                  className="w-full py-3 rounded-xl bg-[#FF2E93] hover:bg-[#e02480] text-white font-bold text-sm transition cursor-pointer"
+                >
+                  Entrar
+                </button>
+              </form>
+            </div>
+          </div>
+        )}
+      </div>
+    </div>
+  );
+}
