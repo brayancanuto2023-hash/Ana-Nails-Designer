@@ -1,555 +1,1297 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<html lang="pt-BR" class="dark scroll-smooth">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ana Clara | Nail Designer • Apucarana PR</title>
-  
-  <!-- Tailwind CSS via CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Google Fonts -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>ANA CLARA | Nail Designer Apucarana (@nails.anagc)</title>
+
+  <!-- Google Fonts: Playfair Display & Plus Jakarta Sans -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,400&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            serif: ['"Playfair Display"', 'serif'],
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            luxury: {
+              bg: '#09060b',
+              surface: '#110b15',
+              pink: '#ec4899',
+              lilac: '#c084fc',
+              gold: '#f59e0b',
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
 
   <style>
+    /* Base & Dark Luxury Animal Print Pattern */
     body {
-      background-color: #0F0C11;
-      color: #F3E8FF;
-      font-family: 'DM Sans', sans-serif;
-      min-height: 100vh;
-      margin: 0;
+      background-color: #09060b;
+      color: #f8fafc;
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      overflow-x: hidden;
+      -webkit-tap-highlight-color: transparent;
+      background-image: 
+        radial-gradient(circle at 15% 20%, rgba(236, 72, 153, 0.08) 0%, transparent 45%),
+        radial-gradient(circle at 85% 75%, rgba(192, 132, 252, 0.08) 0%, transparent 45%),
+        url("data:image/svg+xml,%3Csvg width='80' height='80' viewBox='0 0 80 80' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23c084fc' fill-opacity='0.035'%3E%3Cpath d='M22 18c-3.5 0-6 2.5-6 5.5s2.5 5 6 5 6.5-2 6.5-5-3-5.5-6.5-5.5zm0 2c2 0 4 1.5 4 3.5S24 27 22 27s-4-1.5-4-3.5 2-3.5 4-3.5zm36 28c-4 0-7 3-7 6.5s3 6 7 6 7-2.5 7-6-3-6.5-7-6.5zm0 2.5c2.5 0 4.5 1.8 4.5 4s-2 4-4.5 4-4.5-1.8-4.5-4 2-4 4.5-4zM14 56c-2.5 0-4.5 2-4.5 4.2s2 4 4.5 4 4.5-1.8 4.5-4-2-4.2-4.5-4.2zm48-38c-3 0-5.5 2.2-5.5 4.8s2.5 4.8 5.5 4.8 5.5-2.2 5.5-4.8-2.5-4.8-5.5-4.8z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
     }
-    .font-editorial {
-      font-family: 'Cormorant Garamond', serif;
+
+    /* 4K Luxury Glassmorphism */
+    .glass-luxury {
+      background: rgba(17, 11, 21, 0.72);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      border: 1px solid rgba(236, 72, 153, 0.22);
+      box-shadow: 0 10px 40px -10px rgba(0, 0, 0, 0.8), inset 0 1px 0 rgba(255, 255, 255, 0.08);
     }
+
     .glass-card {
-      background: rgba(30, 20, 40, 0.72);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(236, 72, 153, 0.25);
-      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.45);
+      background: linear-gradient(145deg, rgba(28, 18, 35, 0.78), rgba(14, 9, 18, 0.88));
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 1px solid rgba(192, 132, 252, 0.18);
+      transition: all 0.25s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .btn-pink {
-      background: linear-gradient(135deg, #EC4899 0%, #D946EF 100%);
-      color: white;
-      transition: all 0.25s ease;
-    }
-    .btn-pink:hover {
+
+    .glass-card:hover {
+      border-color: rgba(236, 72, 153, 0.5);
+      box-shadow: 0 12px 30px -8px rgba(236, 72, 153, 0.22);
       transform: translateY(-2px);
-      box-shadow: 0 6px 20px rgba(236, 72, 153, 0.55);
     }
-    .animal-print-bg {
-      background-image: radial-gradient(rgba(236, 72, 153, 0.08) 1.5px, transparent 1.5px);
-      background-size: 26px 26px;
+
+    .glow-pink {
+      box-shadow: 0 0 25px rgba(236, 72, 153, 0.35);
     }
-    .tab-active {
-      color: #F472B6;
-      font-weight: 700;
-      border-bottom: 2px solid #F472B6;
-      padding-bottom: 4px;
+
+    .text-gradient-luxury {
+      background: linear-gradient(135deg, #f9a8d4 0%, #c084fc 50%, #fbbf24 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
     }
+
+    /* Native date/time inputs dark scheme fix for iOS Safari */
+    input[type="date"], input[type="time"] {
+      color-scheme: dark;
+      min-height: 44px;
+    }
+
+    /* 3D Particles Canvas */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translateY(120%);
+      opacity: 0;
+      transition: all 0.35s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: #09060b; }
+    ::-webkit-scrollbar-thumb { background: rgba(236, 72, 153, 0.4); border-radius: 99px; }
   </style>
 </head>
-<body class="animal-print-bg flex flex-col justify-between">
+<body class="min-h-screen flex flex-col justify-between relative selection:bg-pink-500 selection:text-white">
 
-  <!-- HEADER -->
-  <header class="sticky top-0 z-40 glass-card border-b border-pink-500/20 px-6 py-4 flex flex-wrap justify-between items-center gap-4">
-    <div id="logo-trigger" class="cursor-pointer select-none" title="Ana Clara Nail Designer">
-      <span class="font-editorial text-2xl font-bold tracking-wider text-pink-400">ANA CLARA</span>
-      <span class="block text-[10px] tracking-widest text-orange-300 uppercase">Nail Designer • Apucarana PR</span>
-    </div>
+  <!-- 3D Interactive Floating Particles -->
+  <canvas id="particles-canvas"></canvas>
 
-    <nav class="flex gap-6 text-sm font-medium">
-      <button onclick="switchTab('home')" id="nav-home" class="tab-active hover:text-pink-400 transition">Início</button>
-      <button onclick="switchTab('catalogo')" id="nav-catalogo" class="text-gray-300 hover:text-pink-400 transition">Catálogo & Preços</button>
-      <button onclick="switchTab('agendar')" id="nav-agendar" class="text-gray-300 hover:text-pink-400 transition">Agendar Horário</button>
-    </nav>
+  <div class="relative z-10 flex flex-col min-h-screen">
 
-    <a href="https://wa.me/5543996324167" target="_blank" rel="noreferrer" class="btn-pink px-4 py-2 rounded-full text-xs font-bold tracking-wider uppercase flex items-center gap-2">
-      <span>💬 WhatsApp</span>
-    </a>
-  </header>
+    <!-- ==================== HEADER NAVBAR ==================== -->
+    <header class="sticky top-0 z-40 glass-luxury border-b border-pink-500/20 px-4 py-3">
+      <div class="max-w-5xl mx-auto flex items-center justify-between">
+        <!-- Brand Logo (Triple click also opens secret CEO login) -->
+        <div id="brand-logo" onclick="handleSecretLogoClick()" class="flex items-center space-x-3 cursor-pointer select-none">
+          <div class="w-10 h-10 rounded-full p-0.5 bg-gradient-to-tr from-pink-500 via-purple-400 to-amber-400 shadow-lg shadow-pink-500/30">
+            <div class="w-full h-full rounded-full bg-[#110b15] flex items-center justify-center font-serif font-bold text-sm text-pink-300">
+              AC
+            </div>
+          </div>
+          <div>
+            <div class="flex items-center space-x-1.5">
+              <span class="font-serif font-bold text-base tracking-wide text-white">ANA CLARA</span>
+              <span class="px-1.5 py-0.5 text-[9px] font-extrabold uppercase tracking-widest rounded bg-pink-500/20 text-pink-300 border border-pink-500/30">Nail Designer</span>
+            </div>
+            <p class="text-[11px] text-purple-300/80">@nails.anagc • Apucarana, PR</p>
+          </div>
+        </div>
 
-  <!-- CONTEÚDO PRINCIPAL -->
-  <main class="max-w-6xl w-full mx-auto px-6 py-10 flex-grow">
+        <!-- Quick Nav Actions -->
+        <div class="flex items-center space-x-2">
+          <a href="#agendamento" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold text-xs shadow-lg shadow-pink-500/25 hover:opacity-95 active:scale-95 transition-all flex items-center space-x-1.5">
+            <i data-lucide="calendar-heart" class="w-3.5 h-3.5"></i>
+            <span>Agendar</span>
+          </a>
+          <a href="https://wa.me/5543996324167" target="_blank" aria-label="WhatsApp" class="p-2 rounded-xl glass-card text-emerald-400 hover:bg-emerald-500/10 transition-all">
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+          </a>
+        </div>
+      </div>
+    </header>
 
-    <!-- ABA 1: INÍCIO -->
-    <section id="tab-home" class="space-y-16">
-      <div class="grid md:grid-cols-2 gap-12 items-center">
-        <div class="space-y-6">
-          <span class="inline-block bg-pink-500/10 text-pink-400 border border-pink-500/30 text-xs px-3 py-1 rounded-full uppercase tracking-widest font-bold">
-            ✨ Nail Favorita • @nails.anagc
+    <!-- ==================== MAIN CLIENT STOREFRONT ==================== -->
+    <main id="client-storefront" class="flex-grow max-w-5xl w-full mx-auto px-4 py-6 space-y-10">
+
+      <!-- 1. HERO & BIOGRAPHY SECTION -->
+      <section class="glass-luxury rounded-3xl p-6 sm:p-8 relative overflow-hidden">
+        <div class="absolute -top-24 -right-24 w-64 h-64 bg-pink-500/15 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-24 -left-24 w-64 h-64 bg-purple-500/15 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-6 items-center relative z-10">
+          <!-- Avatar / Visual Badge -->
+          <div class="md:col-span-4 flex flex-col items-center text-center">
+            <div class="relative w-36 h-36 sm:w-44 sm:h-44 rounded-full p-1 bg-gradient-to-tr from-pink-500 via-purple-400 to-amber-400 shadow-2xl shadow-pink-500/30">
+              <div class="w-full h-full rounded-full bg-[#150d1b] flex flex-col items-center justify-center p-4 border border-white/10 relative overflow-hidden">
+                <!-- Decorative Nail Art SVG Emblem -->
+                <svg class="w-16 h-16 text-pink-400 mb-1 drop-shadow-[0_0_12px_rgba(236,72,153,0.6)]" viewBox="0 0 64 64" fill="none">
+                  <path d="M22 54V28C22 18 26 10 32 10C38 10 42 18 42 28V54" stroke="url(#nailGrad)" stroke-width="3" stroke-linecap="round"/>
+                  <path d="M26 26C26 20 28.5 15 32 15C35.5 15 38 20 38 26" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+                  <circle cx="32" cy="34" r="2.5" fill="#f9a8d4"/>
+                  <path d="M32 4L33.5 8.5L38 10L33.5 11.5L32 16L30.5 11.5L26 10L30.5 8.5L32 4Z" fill="#fbbf24"/>
+                  <defs>
+                    <linearGradient id="nailGrad" x1="22" y1="10" x2="42" y2="54" gradientUnits="userSpaceOnUse">
+                      <stop stop-color="#ec4899"/>
+                      <stop offset="0.5" stop-color="#c084fc"/>
+                      <stop offset="1" stop-color="#f59e0b"/>
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span class="font-serif font-bold text-sm text-white tracking-wider">ANA CLARA</span>
+                <span class="text-[10px] text-amber-300 font-semibold uppercase tracking-widest mt-0.5">1 Ano de Arte ✨</span>
+              </div>
+            </div>
+
+            <!-- Social Links -->
+            <div class="flex items-center space-x-2 mt-4">
+              <a href="https://instagram.com/nails.anagc" target="_blank" class="px-3 py-1.5 rounded-full glass-card text-xs font-semibold text-pink-300 hover:text-white flex items-center space-x-1.5">
+                <i data-lucide="instagram" class="w-3.5 h-3.5 text-pink-400"></i>
+                <span>@nails.anagc</span>
+              </a>
+              <a href="https://wa.me/5543996324167" target="_blank" class="px-3 py-1.5 rounded-full glass-card text-xs font-semibold text-emerald-300 hover:text-white flex items-center space-x-1.5">
+                <i data-lucide="phone" class="w-3.5 h-3.5 text-emerald-400"></i>
+                <span>(43) 99632-4167</span>
+              </a>
+            </div>
+          </div>
+
+          <!-- Bio Text & Highlights -->
+          <div class="md:col-span-8 space-y-4 text-center md:text-left">
+            <div class="inline-flex items-center space-x-2 px-3 py-1 rounded-full bg-pink-500/15 border border-pink-500/30 text-pink-300 text-xs font-semibold">
+              <span>💋 Seu novo vício em unhas artísticas!</span>
+            </div>
+
+            <h1 class="font-serif text-2xl sm:text-4xl font-extrabold text-white leading-tight">
+              Prazer, sou a Ana Clara, mas pode me chamar de <span class="text-gradient-luxury italic">nail favorita</span>
+            </h1>
+
+            <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              Há mais de 1 ano transformando autoestima em Apucarana. Meu foco é entregar <strong>naturalidade, resistência e durabilidade</strong>, preservando sempre a saúde das suas unhas naturais sem deixar de lado os detalhes que tornam cada nail art única — do jeitinho que você quiser!
+            </p>
+
+            <!-- Location & Guarantee Badges -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+              <div class="glass-card px-3.5 py-2.5 rounded-xl flex items-center space-x-2.5">
+                <i data-lucide="map-pin" class="w-4 h-4 text-pink-400 shrink-0"></i>
+                <span class="text-xs text-slate-200"><strong>Apucarana, PR</strong> • Próximo à UTFPR</span>
+              </div>
+              <div class="glass-card px-3.5 py-2.5 rounded-xl flex items-center space-x-2.5">
+                <i data-lucide="sparkles" class="w-4 h-4 text-amber-400 shrink-0"></i>
+                <span class="text-xs text-slate-200">Saúde das unhas naturais preservada</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. INTERACTIVE NAIL SHAPES GUIDE (FORMATOS DE UNHAS) -->
+      <section class="space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-pink-400">Guia de Estilo</span>
+            <h2 class="font-serif text-2xl font-bold text-white">Escolha o Formato Ideal</h2>
+          </div>
+          <p class="text-xs text-slate-400">Toque em um formato para já pré-selecionar no seu agendamento</p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <!-- Quadrada -->
+          <button type="button" onclick="selectShapeFromCard('Quadrada')" class="shape-card glass-card p-4 rounded-2xl text-center group focus:outline-none">
+            <div class="w-16 h-20 mx-auto mb-3 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <svg class="w-10 h-14" viewBox="0 0 40 60" fill="none">
+                <path d="M10 55V12C10 10.8954 10.8954 10 12 10H28C29.1046 10 30 10.8954 30 12V55" fill="url(#shapeGrad1)" stroke="#f9a8d4" stroke-width="2"/>
+                <path d="M10 17H30" stroke="#ffffff" stroke-opacity="0.6" stroke-width="2"/>
+                <defs><linearGradient id="shapeGrad1" x1="10" y1="10" x2="30" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#f472b6"/><stop offset="1" stop-color="#701a75"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-base text-white">Quadrada</h3>
+            <p class="text-[11px] text-slate-400 mt-1">Clássica, alinhada e marcante</p>
+          </button>
+
+          <!-- Amendoada -->
+          <button type="button" onclick="selectShapeFromCard('Amendoada')" class="shape-card glass-card p-4 rounded-2xl text-center group focus:outline-none">
+            <div class="w-16 h-20 mx-auto mb-3 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <svg class="w-10 h-14" viewBox="0 0 40 60" fill="none">
+                <path d="M10 55V30C10 18 15 9 20 9C25 9 30 18 30 30V55" fill="url(#shapeGrad2)" stroke="#e879f9" stroke-width="2"/>
+                <circle cx="20" cy="22" r="2" fill="#fbbf24"/>
+                <defs><linearGradient id="shapeGrad2" x1="10" y1="9" x2="30" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#c084fc"/><stop offset="1" stop-color="#4c1d95"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-base text-white">Amendoada</h3>
+            <p class="text-[11px] text-slate-400 mt-1">Delicada, alonga os dedos</p>
+          </button>
+
+          <!-- Stiletto -->
+          <button type="button" onclick="selectShapeFromCard('Stiletto')" class="shape-card glass-card p-4 rounded-2xl text-center group focus:outline-none">
+            <div class="w-16 h-20 mx-auto mb-3 rounded-xl bg-pink-500/10 border border-pink-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <svg class="w-10 h-14" viewBox="0 0 40 60" fill="none">
+                <path d="M10 55V34C10 22 18 8 20 6C22 8 30 22 30 34V55" fill="url(#shapeGrad3)" stroke="#f472b6" stroke-width="2"/>
+                <path d="M15 24L20 14L25 24" stroke="#ffffff" stroke-opacity="0.7" stroke-width="1.5"/>
+                <defs><linearGradient id="shapeGrad3" x1="10" y1="6" x2="30" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#ec4899"/><stop offset="1" stop-color="#831843"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-base text-white">Stiletto</h3>
+            <p class="text-[11px] text-slate-400 mt-1">Ousada, ponta fina e poderosa</p>
+          </button>
+
+          <!-- Bailarina -->
+          <button type="button" onclick="selectShapeFromCard('Bailarina')" class="shape-card glass-card p-4 rounded-2xl text-center group focus:outline-none">
+            <div class="w-16 h-20 mx-auto mb-3 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center group-hover:scale-105 transition-transform">
+              <svg class="w-10 h-14" viewBox="0 0 40 60" fill="none">
+                <path d="M10 55V32L14 10H26L30 32V55" fill="url(#shapeGrad4)" stroke="#fbbf24" stroke-width="2"/>
+                <path d="M13 15H27" stroke="#fbbf24" stroke-width="2"/>
+                <defs><linearGradient id="shapeGrad4" x1="10" y1="10" x2="30" y2="55" gradientUnits="userSpaceOnUse"><stop stop-color="#f59e0b"/><stop offset="1" stop-color="#78350f"/></linearGradient></defs>
+              </svg>
+            </div>
+            <h3 class="font-serif font-bold text-base text-white">Bailarina</h3>
+            <p class="text-[11px] text-slate-400 mt-1">Moderna, afunilada com ponta reta</p>
+          </button>
+        </div>
+      </section>
+
+      <!-- 3. CATALOG OF SERVICES & PRICES (CATÁLOGO OFICIAL) -->
+      <section id="catalogo" class="space-y-6">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-widest text-purple-400">Tabela Oficial</span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Catálogo de Procedimentos</h2>
+          </div>
+          <span class="text-xs text-pink-300 bg-pink-500/10 border border-pink-500/20 px-3 py-1 rounded-full self-start sm:self-auto">
+            Manutenção recomendada: 15 a 25 dias
           </span>
-          <h1 class="font-editorial text-5xl md:text-6xl font-bold leading-tight">
-            Seu novo vício em <span class="text-pink-400 italic">unhas artísticas</span> & estilo anti-básico.
-          </h1>
-          <p class="text-gray-300 text-base leading-relaxed">
-            Prazer, sou a Ana Clara! Especialista em alongamentos na fibra de vidro, banho em gel e nail arts exclusivas. Foco total em naturalidade, resistência e durabilidade em Apucarana, PR.
-          </p>
-          <div class="flex flex-wrap gap-4 pt-2">
-            <button onclick="switchTab('agendar')" class="btn-pink px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase">
-              📅 Marcar Horário
-            </button>
-            <button onclick="switchTab('catalogo')" class="glass-card px-6 py-3 rounded-xl font-bold text-sm tracking-wider uppercase hover:bg-white/5 transition">
-              💅 Ver Catálogo
-            </button>
-          </div>
         </div>
 
-        <div class="glass-card p-6 rounded-3xl relative overflow-hidden">
-          <div class="absolute inset-0 bg-gradient-to-tr from-pink-500/20 to-orange-500/15 pointer-events-none"></div>
-          <div class="relative z-10 space-y-4">
-            <div class="flex justify-between items-center">
-              <span class="text-xs text-orange-300 tracking-widest uppercase font-bold">Atendimento Exclusivo</span>
-              <span class="text-xs text-pink-400">📍 Próximo à UTFPR</span>
-            </div>
-            <div class="bg-black/40 p-4 rounded-2xl border border-white/10 space-y-1">
-              <p class="text-sm font-bold text-pink-300">💎 Formatos Disponíveis:</p>
-              <p class="text-xs text-gray-300">Quadrada • Amendoada • Stiletto • Bailarina</p>
-            </div>
-            <div class="bg-black/40 p-4 rounded-2xl border border-white/10 space-y-1">
-              <p class="text-sm font-bold text-orange-300">💳 Formas de Pagamento:</p>
-              <p class="text-xs text-gray-300">Pix, Dinheiro ou Cartão (crédito em até 3x sem juros).</p>
-            </div>
-            <div class="bg-black/40 p-4 rounded-2xl border border-white/10 space-y-1">
-              <p class="text-sm font-bold text-purple-300">📲 Contato Direto:</p>
-              <p class="text-xs text-gray-300">(43) 99632-4167 • Instagram: @nails.anagc</p>
+        <!-- Dynamic Service Categories Container -->
+        <div id="catalog-container" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+          <!-- Rendered dynamically via JS -->
+        </div>
+
+        <!-- Catalog Important Note & Payment Methods -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-4">
+          <div class="lg:col-span-7 glass-card p-5 rounded-2xl border-l-4 border-l-pink-500 flex items-start space-x-3">
+            <i data-lucide="info" class="w-5 h-5 text-pink-400 shrink-0 mt-0.5"></i>
+            <div class="space-y-1">
+              <h4 class="text-xs font-bold uppercase tracking-wider text-pink-300">Observação Importante</h4>
+              <p class="text-xs text-slate-300 leading-relaxed">
+                Dúvidas referente à sua nail art, orçamentos personalizados ou outro procedimento, consultar no momento do agendamento.
+              </p>
             </div>
           </div>
+
+          <div class="lg:col-span-5 glass-card p-5 rounded-2xl border-l-4 border-l-amber-400 space-y-2">
+            <div class="flex items-center space-x-2">
+              <i data-lucide="credit-card" class="w-4 h-4 text-amber-400"></i>
+              <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Formas de Pagamento</h4>
+            </div>
+            <ul class="text-xs text-slate-200 space-y-1">
+              <li class="flex items-center space-x-1.5"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span><span><strong>Pix</strong> ou <strong>Dinheiro</strong></span></li>
+              <li class="flex items-center space-x-1.5"><span class="w-1.5 h-1.5 rounded-full bg-pink-400"></span><span><strong>Cartão aproximação:</strong> Visa, Mastercard e Elo (crédito até <strong>3x sem juros</strong>)</span></li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. COMPLETE BOOKING SYSTEM (DATA & HORÁRIO MANUAIS) -->
+      <section id="agendamento" class="glass-luxury rounded-3xl p-6 sm:p-8 border border-pink-500/30 relative overflow-hidden">
+        <div class="max-w-3xl mx-auto space-y-6">
+          <div class="text-center space-y-1.5">
+            <span class="px-3 py-1 rounded-full bg-purple-500/15 border border-purple-500/30 text-purple-300 text-[11px] font-bold uppercase tracking-widest">
+              Agenda Exclusiva
+            </span>
+            <h2 class="font-serif text-2xl sm:text-3xl font-bold text-white">Agende Seu Horário</h2>
+            <p class="text-xs text-slate-400">Escolha seu procedimento, informe a data e o horário desejado manualmente e envie direto para a Ana Clara.</p>
+          </div>
+
+          <form id="booking-form" onsubmit="submitBooking(event)" class="space-y-5">
+            
+            <!-- Step 1: Main Procedure & Shape -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label class="block text-xs font-bold text-pink-300 uppercase tracking-wider mb-1.5">1. Procedimento Principal *</label>
+                <select id="book-service" onchange="recalculateBookingTotal()" required class="w-full bg-[#160e1d] border border-pink-500/30 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
+                  <!-- Populated dynamically -->
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold text-purple-300 uppercase tracking-wider mb-1.5">2. Formato da Unha *</label>
+                <select id="book-shape" required class="w-full bg-[#160e1d] border border-purple-500/30 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-purple-400">
+                  <option value="Quadrada">Quadrada</option>
+                  <option value="Amendoada">Amendoada</option>
+                  <option value="Stiletto">Stiletto</option>
+                  <option value="Bailarina">Bailarina</option>
+                  <option value="Natural / Outro">Natural / Outro</option>
+                </select>
+              </div>
+            </div>
+
+            <!-- Step 2: Optional Add-ons (Nail Art / Extras) -->
+            <div>
+              <label class="block text-xs font-bold text-amber-300 uppercase tracking-wider mb-2">3. Decorações & Adicionais (Opcional)</label>
+              <div id="addons-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <!-- Populated dynamically -->
+              </div>
+            </div>
+
+            <!-- Step 3: MANUAL DATE & MANUAL TIME -->
+            <div class="p-4 rounded-2xl bg-[#160e1d]/90 border border-pink-500/25 space-y-4">
+              <div class="flex items-center justify-between">
+                <span class="text-xs font-bold text-white flex items-center space-x-1.5">
+                  <i data-lucide="calendar-clock" class="w-4 h-4 text-pink-400"></i>
+                  <span>4. Data e Horário Manual</span>
+                </span>
+                <span class="text-[10px] text-purple-300">Escolha livremente</span>
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <!-- Manual Date -->
+                <div>
+                  <label for="book-date" class="block text-[11px] font-semibold text-slate-300 mb-1">Data Desejada (Manual) *</label>
+                  <input type="date" id="book-date" required class="w-full bg-[#0d0812] border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+
+                <!-- Manual Time -->
+                <div>
+                  <label for="book-time" class="block text-[11px] font-semibold text-slate-300 mb-1">Horário Desejado (Manual) *</label>
+                  <input type="time" id="book-time" required class="w-full bg-[#0d0812] border border-slate-700 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+                </div>
+              </div>
+
+              <!-- Quick Time Suggestions -->
+              <div class="flex flex-wrap items-center gap-1.5 pt-1">
+                <span class="text-[10px] text-slate-400 mr-1">Sugestões rápidas:</span>
+                <button type="button" onclick="setManualTime('09:00')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-pink-500/20 border border-slate-700 text-[11px] text-slate-200 transition-colors">09:00</button>
+                <button type="button" onclick="setManualTime('10:30')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-pink-500/20 border border-slate-700 text-[11px] text-slate-200 transition-colors">10:30</button>
+                <button type="button" onclick="setManualTime('13:30')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-pink-500/20 border border-slate-700 text-[11px] text-slate-200 transition-colors">13:30</button>
+                <button type="button" onclick="setManualTime('15:30')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-pink-500/20 border border-slate-700 text-[11px] text-slate-200 transition-colors">15:30</button>
+                <button type="button" onclick="setManualTime('18:00')" class="px-2.5 py-1 rounded-lg bg-slate-800/80 hover:bg-pink-500/20 border border-slate-700 text-[11px] text-slate-200 transition-colors">18:00</button>
+              </div>
+            </div>
+
+            <!-- Step 4: Client Details & Payment -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Seu Nome Completo *</label>
+                <input type="text" id="book-name" placeholder="Ex: Maria Silva" required class="w-full bg-[#160e1d] border border-slate-700 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Seu WhatsApp *</label>
+                <input type="tel" id="book-phone" placeholder="(43) 99999-9999" required class="w-full bg-[#160e1d] border border-slate-700 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
+              </div>
+
+              <div>
+                <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Forma de Pagamento *</label>
+                <select id="book-payment" required class="w-full bg-[#160e1d] border border-slate-700 rounded-xl px-3.5 py-3 text-xs sm:text-sm text-white focus:outline-none focus:border-pink-400">
+                  <option value="Pix">Pix</option>
+                  <option value="Dinheiro">Dinheiro</option>
+                  <option value="Cartão (Crédito até 3x sem juros)">Cartão (Crédito até 3x s/ juros)</option>
+                  <option value="Cartão (Débito / Aproximação)">Cartão (Débito / Aproximação)</option>
+                </select>
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Observações / Ideia de Nail Art (Opcional)</label>
+              <input type="text" id="book-notes" placeholder="Ex: Quero francesinha com brilho ou nail art delicada..." class="w-full bg-[#160e1d] border border-slate-700 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-pink-400">
+            </div>
+
+            <!-- Estimated Total Bar & Submit -->
+            <div class="pt-2 border-t border-pink-500/20 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="text-center sm:text-left">
+                <span class="text-[11px] uppercase tracking-wider text-slate-400 block">Valor Total Estimado</span>
+                <span id="booking-total-display" class="text-2xl sm:text-3xl font-extrabold text-gradient-luxury">R$ 140,00</span>
+              </div>
+
+              <button type="submit" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-pink-500 via-purple-500 to-pink-600 text-white font-extrabold text-sm shadow-xl shadow-pink-500/30 hover:opacity-95 active:scale-95 transition-all flex items-center justify-center space-x-2">
+                <i data-lucide="check-circle" class="w-5 h-5"></i>
+                <span>Confirmar Agendamento</span>
+              </button>
+            </div>
+          </form>
+        </div>
+      </section>
+
+    </main>
+
+    <!-- ==================== FOOTER WITH SECRET CEO ACCESS ==================== -->
+    <footer class="glass-luxury border-t border-pink-500/15 py-6 px-4 mt-12">
+      <div class="max-w-5xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-400">
+        <div class="text-center sm:text-left">
+          <p class="font-serif font-bold text-slate-200">ANA CLARA | NAIL DESIGNER APUCARANA (@nails.anagc)</p>
+          <p class="text-[11px] text-slate-500 mt-0.5">Apucarana, PR • Atendimento próximo à UTFPR • WhatsApp (43) 99632-4167</p>
+        </div>
+
+        <div class="flex items-center space-x-4">
+          <a href="https://instagram.com/nails.anagc" target="_blank" class="hover:text-pink-400 transition-colors">Instagram</a>
+          <a href="https://wa.me/5543996324167" target="_blank" class="hover:text-emerald-400 transition-colors">WhatsApp</a>
+          <!-- Secret Discreet Padlock Button for CEO -->
+          <button onclick="openCeoLoginModal()" title="Acesso Restrito CEO" class="p-2 rounded-lg text-slate-600 hover:text-pink-400 hover:bg-pink-500/10 transition-all">
+            <i data-lucide="lock" class="w-3.5 h-3.5"></i>
+          </button>
         </div>
       </div>
-    </section>
+    </footer>
 
-    <!-- ABA 2: CATÁLOGO & PREÇOS -->
-    <section id="tab-catalogo" class="hidden space-y-10">
+  </div>
+
+  <!-- ==================== BOOKING RECEIPT MODAL ==================== -->
+  <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/85 backdrop-blur-md">
+    <div class="glass-luxury w-full max-w-md rounded-3xl p-6 border border-pink-500/40 space-y-5 relative animate-fade-in">
       <div class="text-center space-y-2">
-        <h2 class="font-editorial text-4xl font-bold text-pink-400">Catálogo & Tabela de Preços</h2>
-        <p class="text-gray-400 text-sm">Procedimentos realizados com materiais de alta durabilidade.</p>
+        <div class="w-14 h-14 rounded-full bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 flex items-center justify-center mx-auto">
+          <i data-lucide="sparkles" class="w-7 h-7"></i>
+        </div>
+        <h3 class="font-serif text-xl font-bold text-white">Pré-Agendamento Registrado!</h3>
+        <p class="text-xs text-slate-300">Confira os detalhes abaixo e clique no botão verde para enviar e confirmar direto no WhatsApp da Ana Clara.</p>
       </div>
 
-      <div class="grid md:grid-cols-2 gap-6">
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <h3 class="font-editorial text-2xl font-bold text-orange-300 border-b border-white/10 pb-2">Alongamento / Aplicação</h3>
-          <ul class="space-y-3 text-sm">
-            <li class="flex justify-between"><span>Fibra de vidro</span> <strong class="text-pink-400">R$ 140,00</strong></li>
-            <li class="flex justify-between"><span>Alongamento no molde F1</span> <strong class="text-pink-400">R$ 130,00</strong></li>
-            <li class="flex justify-between"><span>Alongamento na tips</span> <strong class="text-pink-400">R$ 120,00</strong></li>
-            <li class="flex justify-between"><span>Banho em gel</span> <strong class="text-pink-400">R$ 80,00</strong></li>
-            <li class="flex justify-between"><span>Esmaltação em gel</span> <strong class="text-pink-400">R$ 60,00</strong></li>
-          </ul>
-        </div>
-
-        <div class="glass-card p-6 rounded-2xl space-y-4">
-          <h3 class="font-editorial text-2xl font-bold text-orange-300 border-b border-white/10 pb-2">Manutenção & Adicionais</h3>
-          <ul class="space-y-3 text-sm">
-            <li class="flex justify-between"><span>Manutenção Fibra (15 a 25 dias)</span> <strong class="text-pink-400">R$ 90,00</strong></li>
-            <li class="flex justify-between"><span>Nail art simples</span> <strong class="text-pink-400">R$ 15,00</strong></li>
-            <li class="flex justify-between"><span>Nail art detalhada</span> <strong class="text-pink-400">R$ 20,00</strong></li>
-            <li class="flex justify-between"><span>Remoção</span> <strong class="text-pink-400">R$ 30,00</strong></li>
-            <li class="flex justify-between"><span>Reposição de unha (unidade)</span> <strong class="text-pink-400">R$ 10,00</strong></li>
-          </ul>
-        </div>
+      <div id="receipt-details" class="bg-[#140c1b] border border-pink-500/20 rounded-2xl p-4 space-y-2 text-xs text-slate-200">
+        <!-- Populated dynamically -->
       </div>
 
-      <!-- Formatos -->
-      <div class="glass-card p-6 rounded-2xl">
-        <h3 class="font-editorial text-2xl font-bold text-purple-300 mb-4">Guia de Formatos</h3>
-        <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
-          <div class="bg-black/40 p-4 rounded-xl border border-white/10">
-            <p class="font-bold text-pink-400">Quadrada</p>
-            <p class="text-xs text-gray-400 mt-1">Clássica, elegante e estruturada</p>
-          </div>
-          <div class="bg-black/40 p-4 rounded-xl border border-white/10">
-            <p class="font-bold text-pink-400">Amendoada</p>
-            <p class="text-xs text-gray-400 mt-1">Delicada, alonga os dedos</p>
-          </div>
-          <div class="bg-black/40 p-4 rounded-xl border border-white/10">
-            <p class="font-bold text-pink-400">Stiletto</p>
-            <p class="text-xs text-gray-400 mt-1">Ousada, moderna e marcante</p>
-          </div>
-          <div class="bg-black/40 p-4 rounded-xl border border-white/10">
-            <p class="font-bold text-pink-400">Bailarina</p>
-            <p class="text-xs text-gray-400 mt-1">Sofisticada com ponta reta</p>
-          </div>
-        </div>
+      <div class="space-y-2.5">
+        <a id="receipt-whatsapp-btn" href="#" target="_blank" class="w-full py-3.5 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-extrabold text-xs sm:text-sm shadow-lg shadow-emerald-500/25 flex items-center justify-center space-x-2 transition-all">
+          <i data-lucide="message-circle" class="w-5 h-5"></i>
+          <span>Confirmar e Enviar no WhatsApp da Ana</span>
+        </a>
+        <button onclick="closeReceiptModal()" class="w-full py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-300 font-semibold text-xs transition-all">
+          Fechar Comprovante
+        </button>
       </div>
-    </section>
+    </div>
+  </div>
 
-    <!-- ABA 3: AGENDAMENTO 100% MANUAL -->
-    <section id="tab-agendar" class="hidden max-w-xl mx-auto space-y-6">
-      <div class="text-center space-y-2">
-        <h2 class="font-editorial text-4xl font-bold text-pink-400">Solicitar Agendamento</h2>
-        <p class="text-gray-400 text-sm">Preencha seus dados e escolha manualmente o dia e o horário desejados.</p>
-      </div>
-
-      <div id="msg-sucesso" class="hidden bg-green-500/20 border border-green-500 text-green-300 p-4 rounded-xl text-center text-sm font-bold">
-        ✨ Pedido registado! A redirecionar para confirmação no WhatsApp da Ana...
-      </div>
-
-      <form id="form-agendamento" class="glass-card p-8 rounded-3xl space-y-5">
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">Seu Nome Completo *</label>
-          <input type="text" id="input-nome" placeholder="Ex: Maria Eduarda" required
-            class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">Seu WhatsApp *</label>
-          <input type="text" id="input-telefone" placeholder="Ex: (43) 99999-9999" required
-            class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-500" />
-        </div>
-
-        <div>
-          <label class="block text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">Procedimento Desejado *</label>
-          <select id="input-servico"
-            class="w-full bg-black/80 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-500">
-            <option value="Fibra de vidro|140">Fibra de vidro — R$ 140,00</option>
-            <option value="Alongamento no molde F1|130">Alongamento no molde F1 — R$ 130,00</option>
-            <option value="Alongamento na tips|120">Alongamento na tips — R$ 120,00</option>
-            <option value="Banho em gel|80">Banho em gel — R$ 80,00</option>
-            <option value="Esmaltação em gel|60">Esmaltação em gel — R$ 60,00</option>
-            <option value="Manutenção Fibra|90">Manutenção Fibra — R$ 90,00</option>
-            <option value="Nail Art Detalhada|20">Nail Art Detalhada — R$ 20,00</option>
-          </select>
-        </div>
-
-        <div class="grid grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">Data Desejada *</label>
-            <input type="date" id="input-data" required
-              class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-500" />
+  <!-- ==================== SECRET CEO LOGIN MODAL ==================== -->
+  <div id="ceo-login-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/90 backdrop-blur-lg">
+    <div class="glass-luxury w-full max-w-sm rounded-3xl p-6 border border-pink-500/40 space-y-4">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center space-x-2">
+          <div class="p-2 rounded-xl bg-pink-500/20 text-pink-400">
+            <i data-lucide="crown" class="w-5 h-5"></i>
           </div>
           <div>
-            <label class="block text-xs font-bold uppercase tracking-wider text-pink-300 mb-2">Horário (Manual) *</label>
-            <input type="text" id="input-hora" placeholder="Ex: 14:30" required
-              class="w-full bg-black/50 border border-white/10 rounded-xl px-4 py-3 text-sm text-white focus:outline-none focus:border-pink-500" />
+            <h3 class="font-serif font-bold text-base text-white">Área Restrita CEO</h3>
+            <p class="text-[11px] text-slate-400">Ana Clara • Gestão & Financeiro</p>
           </div>
         </div>
+        <button onclick="closeCeoLoginModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
 
-        <button type="submit" class="w-full btn-pink py-4 rounded-xl font-bold text-sm tracking-wider uppercase mt-4">
-          Confirmar & Enviar no WhatsApp
+      <form onsubmit="verifyCeoPassword(event)" class="space-y-3">
+        <div>
+          <label class="block text-[11px] font-bold text-slate-300 uppercase mb-1">Senha de Acesso</label>
+          <input type="password" id="ceo-password-input" placeholder="Digite a senha..." required class="w-full bg-[#0d0812] border border-pink-500/30 rounded-xl px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-pink-400">
+          <p class="text-[10px] text-slate-500 mt-1">Dica de acesso: <span class="text-pink-400/80 font-mono">ana2026</span> ou <span class="text-pink-400/80 font-mono">123456</span></p>
+        </div>
+        <button type="submit" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-500 to-purple-500 text-white font-bold text-xs shadow-lg shadow-pink-500/25 active:scale-95 transition-all">
+          Acessar Painel Executivo
         </button>
       </form>
-    </section>
+    </div>
+  </div>
 
-  </main>
-
-  <!-- PAINEL CEO OCULTO (3 CLIQUES NO LOGO "ANA CLARA") -->
-  <div id="ceo-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-md flex items-center justify-center p-4">
-    <div class="glass-card w-full max-w-5xl max-h-[90vh] overflow-y-auto p-6 rounded-3xl space-y-6 border border-pink-500/40">
+  <!-- ==================== FULL-SCREEN CEO EXECUTIVE DASHBOARD ==================== -->
+  <div id="ceo-dashboard-overlay" class="fixed inset-0 z-50 hidden bg-[#09060b] overflow-y-auto">
+    <div class="max-w-6xl mx-auto px-4 py-6 space-y-6">
       
-      <!-- Topo do Painel -->
-      <div class="flex flex-wrap justify-between items-center gap-4 border-b border-white/10 pb-4">
-        <div>
-          <h2 class="font-editorial text-3xl font-bold text-pink-400">👑 Painel CEO — Ana Clara</h2>
-          <p class="text-xs text-orange-300 uppercase tracking-widest">Gestão Financeira & Controlo Manual de Agenda</p>
+      <!-- CEO Top Bar -->
+      <div class="glass-luxury p-4 sm:p-5 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-4 border border-pink-500/30">
+        <div class="flex items-center space-x-3">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-pink-500 to-amber-400 flex items-center justify-center text-slate-950 font-extrabold shadow-lg">
+            CEO
+          </div>
+          <div>
+            <h2 class="font-serif text-lg sm:text-xl font-bold text-white">Painel Executivo — Ana Clara</h2>
+            <p class="text-xs text-emerald-400 flex items-center space-x-1.5">
+              <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+              <span>Controle Financeiro, Agenda Manual & Catálogo</span>
+            </p>
+          </div>
         </div>
-        <button onclick="toggleCeoPanel(false)" class="bg-red-500/20 text-red-400 px-4 py-2 rounded-xl text-xs font-bold hover:bg-red-500/30 transition">
-          ✕ Fechar Painel
+
+        <button onclick="closeCeoDashboard()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-white font-bold text-xs flex items-center justify-center space-x-1.5 border border-slate-700">
+          <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          <span>Voltar ao Site Público</span>
         </button>
       </div>
 
-      <!-- KPIs Financeiros -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-4 gap-4">
-        <div class="bg-black/50 p-4 rounded-2xl border border-white/10">
-          <span class="text-xs text-gray-400 uppercase">Faturamento Confirmado</span>
-          <p id="kpi-faturamento" class="text-2xl font-bold text-green-400 mt-1">R$ 0,00</p>
+      <!-- KPI Cards (Real-time Finance) -->
+      <div class="grid grid-cols-2 lg:grid-cols-5 gap-3">
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-l-emerald-400">
+          <span class="text-[10px] font-bold uppercase text-slate-400 block">Faturamento Bruto</span>
+          <span id="ceo-gross" class="text-lg sm:text-xl font-extrabold text-emerald-400 mt-1 block">R$ 0,00</span>
+          <span class="text-[10px] text-slate-500">Atendimentos + Extras</span>
         </div>
-        <div class="bg-black/50 p-4 rounded-2xl border border-white/10">
-          <span class="text-xs text-gray-400 uppercase">Despesas do Mês</span>
-          <p id="kpi-despesas" class="text-2xl font-bold text-red-400 mt-1">R$ 0,00</p>
+
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-l-rose-400">
+          <span class="text-[10px] font-bold uppercase text-slate-400 block">Despesas / Materiais</span>
+          <span id="ceo-expenses" class="text-lg sm:text-xl font-extrabold text-rose-400 mt-1 block">R$ 0,00</span>
+          <span class="text-[10px] text-slate-500">Saídas registradas</span>
         </div>
-        <div class="bg-black/50 p-4 rounded-2xl border border-white/10">
-          <span class="text-xs text-gray-400 uppercase">Lucro Líquido Real</span>
-          <p id="kpi-lucro" class="text-2xl font-bold text-pink-400 mt-1">R$ 0,00</p>
+
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-l-pink-400">
+          <span class="text-[10px] font-bold uppercase text-slate-400 block">Lucro Líquido Real</span>
+          <span id="ceo-net" class="text-lg sm:text-xl font-extrabold text-pink-300 mt-1 block">R$ 0,00</span>
+          <span class="text-[10px] text-slate-500">Saldo em caixa</span>
         </div>
-        <div class="bg-black/50 p-4 rounded-2xl border border-white/10">
-          <div class="flex justify-between items-center">
-            <span class="text-xs text-gray-400 uppercase">Meta Mensal</span>
-            <button onclick="editarMeta()" class="text-[10px] text-orange-300 underline">Editar</button>
+
+        <div class="glass-card p-4 rounded-2xl border-l-4 border-l-purple-400">
+          <span class="text-[10px] font-bold uppercase text-slate-400 block">Atendimentos</span>
+          <span id="ceo-count" class="text-lg sm:text-xl font-extrabold text-purple-300 mt-1 block">0</span>
+          <span class="text-[10px] text-slate-500">Agendados / Concluídos</span>
+        </div>
+
+        <div class="col-span-2 lg:col-span-1 glass-card p-4 rounded-2xl border-l-4 border-l-amber-400">
+          <span class="text-[10px] font-bold uppercase text-slate-400 block">Ticket Médio</span>
+          <span id="ceo-ticket" class="text-lg sm:text-xl font-extrabold text-amber-300 mt-1 block">R$ 0,00</span>
+          <span class="text-[10px] text-slate-500">Média por cliente</span>
+        </div>
+      </div>
+
+      <!-- Payment Breakdown Bar Chart -->
+      <div class="glass-luxury p-5 rounded-2xl space-y-3">
+        <h3 class="text-xs font-bold uppercase tracking-wider text-pink-300 flex items-center space-x-2">
+          <i data-lucide="bar-chart-3" class="w-4 h-4"></i>
+          <span>Receita por Forma de Pagamento</span>
+        </h3>
+        <div id="payment-chart-bars" class="grid grid-cols-1 sm:grid-cols-3 gap-4 pt-1">
+          <!-- Rendered dynamically -->
+        </div>
+      </div>
+
+      <!-- CEO Navigation Tabs -->
+      <div class="flex space-x-2 border-b border-slate-800 pb-2 overflow-x-auto">
+        <button onclick="switchCeoTab('agenda')" id="ceo-tab-agenda" class="px-4 py-2 rounded-xl bg-pink-500 text-white font-bold text-xs shrink-0">Agenda & Marcações</button>
+        <button onclick="switchCeoTab('cashflow')" id="ceo-tab-cashflow" class="px-4 py-2 rounded-xl glass-card text-slate-300 font-bold text-xs shrink-0">Fluxo de Caixa (Entradas/Saídas)</button>
+        <button onclick="switchCeoTab('services')" id="ceo-tab-services" class="px-4 py-2 rounded-xl glass-card text-slate-300 font-bold text-xs shrink-0">Gerenciar Catálogo & Preços</button>
+      </div>
+
+      <!-- TAB A: AGENDA & MANUAL BOOKING BY CEO -->
+      <div id="ceo-panel-agenda" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <!-- Manual Booking Form for CEO -->
+        <div class="lg:col-span-4 glass-luxury p-5 rounded-2xl space-y-3 h-fit">
+          <h4 class="text-xs font-bold uppercase text-pink-300 flex items-center space-x-1.5">
+            <i data-lucide="plus-circle" class="w-4 h-4"></i>
+            <span>Novo Agendamento Manual</span>
+          </h4>
+          <form onsubmit="ceoAddManualBooking(event)" class="space-y-3">
+            <input type="text" id="ceo-b-name" placeholder="Nome da Cliente" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <input type="tel" id="ceo-b-phone" placeholder="WhatsApp (43) 99999-9999" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <select id="ceo-b-service" class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white"></select>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="date" id="ceo-b-date" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+              <input type="time" id="ceo-b-time" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              <input type="number" step="0.01" id="ceo-b-price" placeholder="Valor (R$)" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <select id="ceo-b-pay" class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-2.5 py-2 text-xs text-white">
+                <option value="Pix">Pix</option>
+                <option value="Dinheiro">Dinheiro</option>
+                <option value="Cartão">Cartão</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-pink-500 hover:bg-pink-400 text-white font-bold text-xs">Salvar na Agenda</button>
+          </form>
+        </div>
+
+        <!-- Bookings List -->
+        <div class="lg:col-span-8 glass-luxury p-5 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase text-purple-300">Clientes Agendadas</h4>
+            <span id="agenda-counter-badge" class="text-[11px] text-slate-400">0 registros</span>
           </div>
-          <p id="kpi-meta-texto" class="text-sm font-bold text-white mt-1">0% de R$ 5.000</p>
-          <div class="w-full bg-white/10 h-2 rounded-full mt-2 overflow-hidden">
-            <div id="kpi-meta-barra" class="bg-pink-500 h-full transition-all" style="width: 0%"></div>
+          <div id="ceo-bookings-list" class="space-y-2.5 max-h-[500px] overflow-y-auto pr-1">
+            <!-- Rendered dynamically -->
           </div>
         </div>
       </div>
 
-      <!-- Adicionar Atendimento Manual Direto pelo CEO -->
-      <div class="bg-black/40 p-4 rounded-2xl border border-white/10 space-y-3">
-        <h3 class="font-bold text-xs text-orange-300 uppercase tracking-wider">+ Lançar Atendimento Manualmente</h3>
-        <div class="grid grid-cols-1 sm:grid-cols-5 gap-3">
-          <input type="text" id="ceo-cliente" placeholder="Nome da Cliente" class="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-xs text-white" />
-          <input type="text" id="ceo-servico" placeholder="Procedimento (Ex: Fibra)" class="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-xs text-white" />
-          <input type="date" id="ceo-data" class="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-xs text-white" />
-          <input type="text" id="ceo-hora" placeholder="Hora (Ex: 15:00)" class="bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-xs text-white" />
-          <div class="flex gap-2">
-            <input type="number" id="ceo-valor" placeholder="Valor R$" class="w-full bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-xs text-white" />
-            <button onclick="adicionarManualCeo()" class="btn-pink px-4 py-2 rounded-lg text-xs font-bold whitespace-nowrap">Salvar</button>
+      <!-- TAB B: CASHFLOW (ENTRADAS E SAÍDAS) -->
+      <div id="ceo-panel-cashflow" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 glass-luxury p-5 rounded-2xl space-y-3 h-fit">
+          <h4 class="text-xs font-bold uppercase text-amber-300">Registrar Movimentação</h4>
+          <form onsubmit="addCashflowEntry(event)" class="space-y-3">
+            <select id="cf-type" class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="expense">Saída / Despesa (Gel, Fibra, Cabine, Lixas)</option>
+              <option value="income">Entrada Extra (Venda de óleo, curso, etc.)</option>
+            </select>
+            <input type="text" id="cf-desc" placeholder="Descrição (Ex: Compra Gel Construtor Volia)" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <input type="number" step="0.01" id="cf-amount" placeholder="Valor (R$)" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <input type="date" id="cf-date" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs">Lançar no Caixa</button>
+          </form>
+        </div>
+
+        <div class="lg:col-span-8 glass-luxury p-5 rounded-2xl space-y-3">
+          <h4 class="text-xs font-bold uppercase text-slate-300">Histórico de Lançamentos Extras</h4>
+          <div id="ceo-cashflow-list" class="space-y-2 max-h-[420px] overflow-y-auto">
+            <!-- Rendered dynamically -->
           </div>
         </div>
       </div>
 
-      <!-- Tabela de Agendamentos -->
-      <div class="space-y-3">
-        <h3 class="font-bold text-sm text-pink-300 uppercase tracking-wider">📅 Controlo Manual de Agendamentos</h3>
-        <div class="bg-black/40 rounded-2xl overflow-x-auto border border-white/10">
-          <table class="w-full text-left text-xs">
-            <thead class="bg-white/5 border-b border-white/10 text-gray-400">
-              <tr>
-                <th class="p-3">Cliente</th>
-                <th class="p-3">Serviço</th>
-                <th class="p-3">Data / Hora</th>
-                <th class="p-3">Valor</th>
-                <th class="p-3">Status</th>
-                <th class="p-3">Ações</th>
-              </tr>
-            </thead>
-            <tbody id="tabela-agendamentos" class="divide-y divide-white/5">
-              <!-- Preenchido via JavaScript -->
-            </tbody>
-          </table>
+      <!-- TAB C: MANAGE CATALOG & PRICES -->
+      <div id="ceo-panel-services" class="hidden grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <div class="lg:col-span-4 glass-luxury p-5 rounded-2xl space-y-3 h-fit">
+          <h4 class="text-xs font-bold uppercase text-pink-300">Adicionar Novo Serviço / Promoção</h4>
+          <form onsubmit="addNewCatalogService(event)" class="space-y-3">
+            <select id="new-srv-cat" class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+              <option value="Alongamento / Aplicação">Alongamento / Aplicação</option>
+              <option value="Manutenção (15 a 25 dias)">Manutenção (15 a 25 dias)</option>
+              <option value="Nail Art e Decorações">Nail Art e Decorações (Adicional)</option>
+              <option value="Serviços Adicionais">Serviços Adicionais</option>
+            </select>
+            <input type="text" id="new-srv-name" placeholder="Nome do Procedimento" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <input type="number" step="0.01" id="new-srv-price" placeholder="Preço (R$)" required class="w-full bg-[#130b1a] border border-slate-700 rounded-xl px-3 py-2 text-xs text-white">
+            <button type="submit" class="w-full py-2.5 rounded-xl bg-pink-500 text-white font-bold text-xs">Adicionar ao Catálogo</button>
+          </form>
         </div>
-      </div>
 
-      <!-- Controlo de Despesas -->
-      <div class="space-y-3">
-        <h3 class="font-bold text-sm text-red-300 uppercase tracking-wider">💸 Despesas & Materiais</h3>
-        <div class="flex gap-2">
-          <input type="text" id="ceo-desc-despesa" placeholder="Descrição (ex: Gel, Lixas, Luz)" class="flex-grow bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-xs text-white" />
-          <input type="number" id="ceo-val-despesa" placeholder="Valor R$" class="w-32 bg-black/60 border border-white/10 rounded-lg px-3 py-2 text-xs text-white" />
-          <button onclick="adicionarDespesa()" class="bg-red-500/30 hover:bg-red-500/50 text-red-200 px-4 py-2 rounded-lg text-xs font-bold">+ Adicionar</button>
-        </div>
-        <div id="lista-despesas" class="flex flex-wrap gap-2 pt-1">
-          <!-- Preenchido via JavaScript -->
+        <div class="lg:col-span-8 glass-luxury p-5 rounded-2xl space-y-3">
+          <div class="flex items-center justify-between">
+            <h4 class="text-xs font-bold uppercase text-slate-300">Procedimentos Ativos (Edite valores ou remova)</h4>
+            <button onclick="resetDefaultCatalog()" class="text-[11px] text-pink-400 hover:underline">Restaurar Tabela Original</button>
+          </div>
+          <div id="ceo-services-list" class="space-y-2 max-h-[450px] overflow-y-auto">
+            <!-- Rendered dynamically -->
+          </div>
         </div>
       </div>
 
     </div>
   </div>
 
-  <!-- RODAPÉ -->
-  <footer class="glass-card border-t border-white/10 py-6 text-center text-xs text-gray-400 mt-16 space-y-1">
-    <p>© 2026 Ana Clara Nail Designer • Apucarana, PR. Todos os direitos reservados.</p>
-    <p>Atendimento com hora marcada • WhatsApp: (43) 99632-4167</p>
-  </footer>
+  <!-- TOAST FEEDBACK -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 glass-luxury px-4 py-3 rounded-2xl border border-pink-500/40 shadow-2xl flex items-center space-x-2.5 text-xs text-white">
+    <span class="w-2 h-2 rounded-full bg-pink-400 animate-ping"></span>
+    <span id="toast-msg">Pronto!</span>
+  </div>
 
-  <!-- LÓGICA DO SISTEMA (JAVASCRIPT PURO) -->
+  <!-- ==================== JAVASCRIPT APPLICATION LOGIC ==================== -->
   <script>
-    // Dados iniciais guardados no navegador (LocalStorage)
-    let agendamentos = JSON.parse(localStorage.getItem('ana_agendamentos')) || [
-      { id: 1, cliente: 'Camila Souza', telefone: '(43) 99999-1111', servico: 'Fibra de vidro', data: '2026-12-05', hora: '14:00', status: 'Confirmado', valor: 140 },
-      { id: 2, cliente: 'Beatriz Lima', telefone: '(43) 99999-2222', servico: 'Banho em gel', data: '2026-12-06', hora: '10:30', status: 'Pendente', valor: 80 }
+    // 1. DEFAULT CATALOG DATA (EXACTLY FROM CLIENT PHOTOS)
+    const DEFAULT_SERVICES = [
+      { id: 's1', category: 'Alongamento / Aplicação', name: 'Fibra de vidro', price: 140.00, isAddon: false },
+      { id: 's2', category: 'Alongamento / Aplicação', name: 'Alongamento na tips / Molde F1', price: 120.00, isAddon: false },
+      { id: 's3', category: 'Alongamento / Aplicação', name: 'Banho em gel', price: 80.00, isAddon: false },
+      { id: 's4', category: 'Alongamento / Aplicação', name: 'Esmaltação em gel', price: 60.00, isAddon: false },
+      { id: 's5', category: 'Alongamento / Aplicação', name: 'Esmaltação tradicional', price: 40.00, isAddon: false },
+      { id: 's6', category: 'Manutenção (15 a 25 dias)', name: 'Manutenção Fibra de vidro', price: 90.00, isAddon: false },
+      { id: 's7', category: 'Nail Art e Decorações', name: 'Nail art simples', price: 15.00, isAddon: true },
+      { id: 's8', category: 'Nail Art e Decorações', name: 'Nail art detalhada', price: 20.00, isAddon: true },
+      { id: 's9', category: 'Serviços Adicionais', name: 'Remoção', price: 30.00, isAddon: true },
+      { id: 's10', category: 'Serviços Adicionais', name: 'Reposição de unha', price: 10.00, isAddon: true }
     ];
 
-    let despesas = JSON.parse(localStorage.getItem('ana_despesas')) || [
-      { id: 1, descricao: 'Gel, Tips e Fibra', valor: 350 },
-      { id: 2, descricao: 'Energia do Espaço', valor: 150 }
-    ];
+    // 2. APPLICATION STATE (LOCALSTORAGE PERSISTENCE)
+    let services = JSON.parse(localStorage.getItem('anagc_services')) || DEFAULT_SERVICES;
+    let bookings = JSON.parse(localStorage.getItem('anagc_bookings')) || [];
+    let cashflow = JSON.parse(localStorage.getItem('anagc_cashflow')) || [];
+    let secretLogoClicks = 0;
 
-    let metaMensal = Number(localStorage.getItem('ana_meta')) || 5000;
-
-    function salvarDados() {
-      localStorage.setItem('ana_agendamentos', JSON.stringify(agendamentos));
-      localStorage.setItem('ana_despesas', JSON.stringify(despesas));
-      localStorage.setItem('ana_meta', metaMensal);
-      renderCeoPanel();
+    function saveAllState() {
+      localStorage.setItem('anagc_services', JSON.stringify(services));
+      localStorage.setItem('anagc_bookings', JSON.stringify(bookings));
+      localStorage.setItem('anagc_cashflow', JSON.stringify(cashflow));
     }
 
-    // Navegação entre abas
-    function switchTab(tabName) {
-      ['home', 'catalogo', 'agendar'].forEach(t => {
-        document.getElementById('tab-' + t).classList.add('hidden');
-        document.getElementById('nav-' + t).classList.remove('tab-active');
-        document.getElementById('nav-' + t).classList.add('text-gray-300');
+    // 3. FORMAT CURRENCY HELPER
+    function formatBRL(val) {
+      return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    }
+
+    // 4. 3D LUXURY PARTICLE CANVAS
+    function initParticles() {
+      const canvas = document.getElementById('particles-canvas');
+      const ctx = canvas.getContext('2d');
+      let width, height;
+
+      function resize() {
+        width = canvas.width = window.innerWidth;
+        height = canvas.height = window.innerHeight;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      const colors = ['#ec4899', '#c084fc', '#f59e0b'];
+      const particles = Array.from({ length: 42 }, () => ({
+        x: Math.random() * width,
+        y: Math.random() * height,
+        z: Math.random() * 2 + 0.5,
+        vx: (Math.random() - 0.5) * 0.35,
+        vy: (Math.random() - 0.5) * 0.35,
+        color: colors[Math.floor(Math.random() * colors.length)]
+      }));
+
+      function draw() {
+        ctx.clearRect(0, 0, width, height);
+        particles.forEach(p => {
+          p.x += p.vx * p.z;
+          p.y += p.vy * p.z;
+          if (p.x < 0) p.x = width;
+          if (p.x > width) p.x = 0;
+          if (p.y < 0) p.y = height;
+          if (p.y > height) p.y = 0;
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.z * 1.1, 0, Math.PI * 2);
+          ctx.fillStyle = p.color;
+          ctx.globalAlpha = 0.35;
+          ctx.fill();
+        });
+        ctx.globalAlpha = 1;
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    // 5. RENDER PUBLIC CATALOG & BOOKING FORM OPTIONS
+    function renderCatalogAndBookingForm() {
+      const container = document.getElementById('catalog-container');
+      const selectService = document.getElementById('book-service');
+      const addonsBox = document.getElementById('addons-checkboxes');
+      const ceoSelectService = document.getElementById('ceo-b-service');
+
+      container.innerHTML = '';
+      selectService.innerHTML = '';
+      addonsBox.innerHTML = '';
+      if (ceoSelectService) ceoSelectService.innerHTML = '';
+
+      // Group services by category
+      const categories = [...new Set(services.map(s => s.category))];
+
+      categories.forEach(cat => {
+        const items = services.filter(s => s.category === cat);
+        const card = document.createElement('div');
+        card.className = 'glass-card p-5 rounded-2xl space-y-3';
+
+        let rowsHtml = items.map(item => `
+          <div class="flex items-center justify-between py-2 border-b border-white/5 last:border-none">
+            <div>
+              <span class="text-xs sm:text-sm font-semibold text-white block">${item.name}</span>
+              <span class="text-[10px] text-slate-400">${item.isAddon ? 'Adicional / Extra' : 'Procedimento'}</span>
+            </div>
+            <div class="flex items-center space-x-2.5">
+              <span class="text-xs sm:text-sm font-extrabold text-pink-300">${formatBRL(item.price)}</span>
+              <button type="button" onclick="quickSelectService('${item.id}')" class="px-2.5 py-1 rounded-lg bg-pink-500/15 hover:bg-pink-500 text-pink-300 hover:text-white text-[11px] font-bold transition-all">
+                Agendar
+              </button>
+            </div>
+          </div>
+        `).join('');
+
+        card.innerHTML = `
+          <div class="flex items-center space-x-2 pb-1">
+            <span class="w-2 h-2 rounded-full bg-gradient-to-r from-pink-500 to-amber-400"></span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-white">${cat}</h3>
+          </div>
+          <div>${rowsHtml}</div>
+        `;
+        container.appendChild(card);
       });
-      document.getElementById('tab-' + tabName).classList.remove('hidden');
-      document.getElementById('nav-' + tabName).classList.add('tab-active');
-      document.getElementById('nav-' + tabName).classList.remove('text-gray-300');
+
+      // Populate Main Service Select & Add-ons Checkboxes
+      services.forEach(s => {
+        const optionText = `${s.name} — ${formatBRL(s.price)}`;
+        if (ceoSelectService) {
+          const optCeo = new Option(optionText, s.name);
+          ceoSelectService.add(optCeo);
+        }
+
+        if (!s.isAddon) {
+          const opt = new Option(optionText, s.id);
+          selectService.add(opt);
+        } else {
+          const label = document.createElement('label');
+          label.className = 'flex items-center justify-between p-2.5 rounded-xl bg-[#160e1d] border border-slate-800 hover:border-pink-500/40 cursor-pointer transition-all';
+          label.innerHTML = `
+            <div class="flex items-center space-x-2">
+              <input type="checkbox" value="${s.id}" onchange="recalculateBookingTotal()" class="addon-check rounded text-pink-500 focus:ring-0 bg-slate-900 border-slate-600">
+              <span class="text-xs text-slate-200">${s.name}</span>
+            </div>
+            <span class="text-xs font-bold text-amber-300">+ ${formatBRL(s.price)}</span>
+          `;
+          addonsBox.appendChild(label);
+        }
+      });
+
+      recalculateBookingTotal();
     }
 
-    // Gatilho de 3 cliques para abrir o Painel CEO Oculto
-    let clickCount = 0;
-    let clickTimer = null;
-    document.getElementById('logo-trigger').addEventListener('click', () => {
-      clickCount++;
-      clearTimeout(clickTimer);
-      clickTimer = setTimeout(() => { clickCount = 0; }, 1000);
-      if (clickCount >= 3) {
-        clickCount = 0;
-        toggleCeoPanel(true);
-      }
-    });
+    function quickSelectService(serviceId) {
+      const srv = services.find(s => s.id === serviceId);
+      if (!srv) return;
 
-    function toggleCeoPanel(show) {
-      const modal = document.getElementById('ceo-modal');
-      if (show) {
-        renderCeoPanel();
-        modal.classList.remove('hidden');
+      if (!srv.isAddon) {
+        document.getElementById('book-service').value = srv.id;
       } else {
-        modal.classList.add('hidden');
+        const cb = document.querySelector(`.addon-check[value="${srv.id}"]`);
+        if (cb) cb.checked = true;
       }
+      recalculateBookingTotal();
+      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+      showToast(`"${srv.name}" selecionado!`);
     }
 
-    // Submissão do formulário da cliente
-    document.getElementById('form-agendamento').addEventListener('submit', function(e) {
-      e.preventDefault();
-      const nome = document.getElementById('input-nome').value.trim();
-      const telefone = document.getElementById('input-telefone').value.trim();
-      const servicoRaw = document.getElementById('input-servico').value.split('|');
-      const servico = servicoRaw[0];
-      const valor = Number(servicoRaw[1]);
-      const data = document.getElementById('input-data').value;
-      const hora = document.getElementById('input-hora').value.trim();
+    function selectShapeFromCard(shapeName) {
+      document.getElementById('book-shape').value = shapeName;
+      document.getElementById('agendamento').scrollIntoView({ behavior: 'smooth' });
+      showToast(`Formato "${shapeName}" escolhido!`);
+    }
 
-      const novo = {
-        id: Date.now(),
-        cliente: nome,
-        telefone: telefone,
-        servico: servico,
-        data: data,
-        hora: hora,
-        status: 'Pendente',
-        valor: valor
+    function setManualTime(timeStr) {
+      document.getElementById('book-time').value = timeStr;
+      showToast(`Horário ${timeStr} definido!`);
+    }
+
+    function recalculateBookingTotal() {
+      const mainId = document.getElementById('book-service').value;
+      const mainSrv = services.find(s => s.id === mainId);
+      let total = mainSrv ? mainSrv.price : 0;
+
+      document.querySelectorAll('.addon-check:checked').forEach(cb => {
+        const addon = services.find(s => s.id === cb.value);
+        if (addon) total += addon.price;
+      });
+
+      document.getElementById('booking-total-display').innerText = formatBRL(total);
+      return total;
+    }
+
+    // 6. SUBMIT CLIENT BOOKING
+    function submitBooking(e) {
+      e.preventDefault();
+
+      const mainId = document.getElementById('book-service').value;
+      const mainSrv = services.find(s => s.id === mainId);
+      const selectedAddons = [];
+      document.querySelectorAll('.addon-check:checked').forEach(cb => {
+        const addon = services.find(s => s.id === cb.value);
+        if (addon) selectedAddons.push(addon.name);
+      });
+
+      const shape = document.getElementById('book-shape').value;
+      const dateRaw = document.getElementById('book-date').value;
+      const timeManual = document.getElementById('book-time').value;
+      const clientName = document.getElementById('book-name').value.trim();
+      const clientPhone = document.getElementById('book-phone').value.trim();
+      const payment = document.getElementById('book-payment').value;
+      const notes = document.getElementById('book-notes').value.trim();
+      const total = recalculateBookingTotal();
+
+      // Format date to DD/MM/YYYY
+      const [year, month, day] = dateRaw.split('-');
+      const formattedDate = `${day}/${month}/${year}`;
+
+      const fullServiceTitle = selectedAddons.length > 0
+        ? `${mainSrv.name} + ${selectedAddons.join(', ')}`
+        : mainSrv.name;
+
+      const newBooking = {
+        id: 'bk_' + Date.now(),
+        clientName,
+        clientPhone,
+        service: fullServiceTitle,
+        shape,
+        date: formattedDate,
+        time: timeManual,
+        payment,
+        notes,
+        total,
+        status: 'Agendado'
       };
 
-      agendamentos.unshift(novo);
-      salvarDados();
+      bookings.unshift(newBooking);
+      saveAllState();
 
-      document.getElementById('msg-sucesso').classList.remove('hidden');
-      this.reset();
+      // Build WhatsApp Message for Ana Clara (43) 99632-4167
+      const waText = `Olá Ana Clara! ✨ Gostaria de confirmar meu agendamento:\n\n` +
+        `👤 *Cliente:* ${clientName}\n` +
+        `💅 *Procedimento:* ${fullServiceTitle}\n` +
+        `✨ *Formato:* ${shape}\n` +
+        `📅 *Data:* ${formattedDate}\n` +
+        `⏰ *Horário:* ${timeManual}\n` +
+        `💳 *Pagamento:* ${payment}\n` +
+        `💰 *Valor Estimado:* ${formatBRL(total)}` +
+        (notes ? `\n📝 *Obs:* ${notes}` : '');
 
-      // Abre o WhatsApp da Ana com os dados preenchidos
-      const textoWpp = encodeURIComponent(
-        `Olá Ana! Gostaria de confirmar meu agendamento:\n` +
-        `• *Nome:* ${nome}\n` +
-        `• *Procedimento:* ${servico} (R$ ${valor},00)\n` +
-        `• *Data:* ${data}\n` +
-        `• *Horário:* ${hora}`
-      );
-      setTimeout(() => {
-        window.open(`https://wa.me/5543996324167?text=${textoWpp}`, '_blank');
-        document.getElementById('msg-sucesso').classList.add('hidden');
-      }, 1500);
-    });
+      const waUrl = `https://wa.me/5543996324167?text=${encodeURIComponent(waUrlSafe(waText))}`;
 
-    // Funções do Painel CEO
-    function renderCeoPanel() {
-      const faturamento = agendamentos
-        .filter(a => a.status === 'Confirmado')
-        .reduce((soma, item) => soma + Number(item.valor), 0);
+      document.getElementById('receipt-details').innerHTML = `
+        <p><strong>Cliente:</strong> ${clientName}</p>
+        <p><strong>Procedimento:</strong> ${fullServiceTitle}</p>
+        <p><strong>Formato:</strong> ${shape}</p>
+        <p><strong>Data & Horário:</strong> ${formattedDate} às ${timeManual}</p>
+        <p><strong>Pagamento:</strong> ${payment}</p>
+        <p class="text-sm font-bold text-pink-300 pt-1 border-t border-white/10">Total: ${formatBRL(total)}</p>
+      `;
+      document.getElementById('receipt-whatsapp-btn').href = waUrl;
 
-      const totalDesp = despesas.reduce((soma, item) => soma + Number(item.valor), 0);
-      const lucro = faturamento - totalDesp;
-      const pctMeta = Math.min(100, Math.round((faturamento / metaMensal) * 100));
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
 
-      document.getElementById('kpi-faturamento').innerText = `R$ ${faturamento.toFixed(2)}`;
-      document.getElementById('kpi-despesas').innerText = `R$ ${totalDesp.toFixed(2)}`;
-      document.getElementById('kpi-lucro').innerText = `R$ ${lucro.toFixed(2)}`;
-      document.getElementById('kpi-meta-texto').innerText = `${pctMeta}% de R$ ${metaMensal.toFixed(0)}`;
-      document.getElementById('kpi-meta-barra').style.width = `${pctMeta}%`;
-
-      // Renderiza Tabela
-      const tbody = document.getElementById('tabela-agendamentos');
-      tbody.innerHTML = '';
-      agendamentos.forEach(item => {
-        const badgeClass = item.status === 'Confirmado'
-          ? 'bg-green-500/20 text-green-300'
-          : 'bg-yellow-500/20 text-yellow-300';
-
-        tbody.innerHTML += `
-          <tr>
-            <td class="p-3 font-bold">${item.cliente}<br><span class="text-[10px] text-gray-400">${item.telefone}</span></td>
-            <td class="p-3">${item.servico}</td>
-            <td class="p-3">${item.data} às ${item.hora}</td>
-            <td class="p-3 text-green-400 font-bold">R$ ${Number(item.valor).toFixed(2)}</td>
-            <td class="p-3"><span class="px-2 py-1 rounded text-[10px] uppercase font-bold ${badgeClass}">${item.status}</span></td>
-            <td class="p-3 flex gap-2">
-              ${item.status !== 'Confirmado' ? `<button onclick="aprovarAgendamento(${item.id})" class="bg-green-500/20 hover:bg-green-500/40 text-green-300 px-2 py-1 rounded text-[10px] font-bold">Aprovar</button>` : ''}
-              <button onclick="excluirAgendamento(${item.id})" class="bg-red-500/20 hover:bg-red-500/40 text-red-300 px-2 py-1 rounded text-[10px] font-bold">Excluir</button>
-            </td>
-          </tr>
-        `;
-      });
-
-      // Renderiza Despesas
-      const listaDesp = document.getElementById('lista-despesas');
-      listaDesp.innerHTML = '';
-      despesas.forEach(d => {
-        listaDesp.innerHTML += `
-          <span class="bg-red-500/10 border border-red-500/30 text-red-200 px-3 py-1 rounded-full text-xs flex items-center gap-2">
-            ${d.descricao}: <strong>R$ ${Number(d.valor).toFixed(2)}</strong>
-            <button onclick="removerDespesa(${d.id})" class="text-red-400 hover:text-white font-bold ml-1">×</button>
-          </span>
-        `;
-      });
+      e.target.reset();
+      setDefaultTodayDate();
+      recalculateBookingTotal();
     }
 
-    function aprovarAgendamento(id) {
-      agendamentos = agendamentos.map(a => a.id === id ? { ...a, status: 'Confirmado' } : a);
-      salvarDados();
+    function waUrlSafe(str) {
+      return str;
     }
 
-    function excluirAgendamento(id) {
-      agendamentos = agendamentos.filter(a => a.id !== id);
-      salvarDados();
+    function closeReceiptModal() {
+      const modal = document.getElementById('receipt-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    function adicionarManualCeo() {
-      const cliente = document.getElementById('ceo-cliente').value.trim();
-      const servico = document.getElementById('ceo-servico').value.trim();
-      const data = document.getElementById('ceo-data').value;
-      const hora = document.getElementById('ceo-hora').value.trim();
-      const valor = Number(document.getElementById('ceo-valor').value);
-
-      if (!cliente || !servico || !data || !hora || !valor) {
-        alert('Preencha todos os campos do atendimento manual.');
-        return;
+    // 7. SECRET CEO ACCESS & DASHBOARD LOGIC
+    function handleSecretLogoClick() {
+      secretLogoClicks++;
+      if (secretLogoClicks >= 3) {
+        secretLogoClicks = 0;
+        openCeoLoginModal();
       }
-
-      agendamentos.unshift({
-        id: Date.now(),
-        cliente,
-        telefone: 'Manual CEO',
-        servico,
-        data,
-        hora,
-        status: 'Confirmado',
-        valor
-      });
-
-      document.getElementById('ceo-cliente').value = '';
-      document.getElementById('ceo-servico').value = '';
-      document.getElementById('ceo-data').value = '';
-      document.getElementById('ceo-hora').value = '';
-      document.getElementById('ceo-valor').value = '';
-      salvarDados();
+      setTimeout(() => { secretLogoClicks = 0; }, 2000);
     }
 
-    function adicionarDespesa() {
-      const desc = document.getElementById('ceo-desc-despesa').value.trim();
-      const val = Number(document.getElementById('ceo-val-despesa').value);
-      if (!desc || !val) return;
-      despesas.push({ id: Date.now(), descricao: desc, valor: val });
-      document.getElementById('ceo-desc-despesa').value = '';
-      document.getElementById('ceo-val-despesa').value = '';
-      salvarDados();
+    function openCeoLoginModal() {
+      const modal = document.getElementById('ceo-login-modal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.getElementById('ceo-password-input').focus();
     }
 
-    function removerDespesa(id) {
-      despesas = despesas.filter(d => d.id !== id);
-      salvarDados();
+    function closeCeoLoginModal() {
+      const modal = document.getElementById('ceo-login-modal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
     }
 
-    function editarMeta() {
-      const nova = prompt('Qual a nova meta mensal (R$)?', metaMensal);
-      if (nova && !isNaN(nova)) {
-        metaMensal = Number(nova);
-        salvarDados();
+    function verifyCeoPassword(e) {
+      e.preventDefault();
+      const pwd = document.getElementById('ceo-password-input').value.trim();
+      if (pwd === 'ana2026' || pwd === '123456') {
+        document.getElementById('ceo-password-input').value = '';
+        closeCeoLoginModal();
+        openCeoDashboard();
+      } else {
+        showToast('Senha incorreta!');
       }
     }
+
+    function openCeoDashboard() {
+      document.getElementById('ceo-dashboard-overlay').classList.remove('hidden');
+      refreshCeoDashboard();
+    }
+
+    function closeCeoDashboard() {
+      document.getElementById('ceo-dashboard-overlay').classList.add('hidden');
+    }
+
+    function switchCeoTab(tabName) {
+      ['agenda', 'cashflow', 'services'].forEach(t => {
+        document.getElementById(`ceo-panel-${t}`).classList.add('hidden');
+        const btn = document.getElementById(`ceo-tab-${t}`);
+        btn.className = 'px-4 py-2 rounded-xl glass-card text-slate-300 font-bold text-xs shrink-0';
+      });
+      document.getElementById(`ceo-panel-${tabName}`).classList.remove('hidden');
+      document.getElementById(`ceo-tab-${tabName}`).className = 'px-4 py-2 rounded-xl bg-pink-500 text-white font-bold text-xs shrink-0';
+    }
+
+    function refreshCeoDashboard() {
+      // Calculate KPIs
+      const bookingsRevenue = bookings.reduce((sum, b) => sum + Number(b.total || 0), 0);
+      const extraIncome = cashflow.filter(c => c.type === 'income').reduce((sum, c) => sum + Number(c.amount || 0), 0);
+      const totalExpenses = cashflow.filter(c => c.type === 'expense').reduce((sum, c) => sum + Number(c.amount || 0), 0);
+
+      const gross = bookingsRevenue + extraIncome;
+      const net = gross - totalExpenses;
+      const ticket = bookings.length > 0 ? (bookingsRevenue / bookings.length) : 0;
+
+      document.getElementById('ceo-gross').innerText = formatBRL(gross);
+      document.getElementById('ceo-expenses').innerText = formatBRL(totalExpenses);
+      document.getElementById('ceo-net').innerText = formatBRL(net);
+      document.getElementById('ceo-count').innerText = bookings.length;
+      document.getElementById('ceo-ticket').innerText = formatBRL(ticket);
+
+      // Payment Breakdown
+      const pixTotal = bookings.filter(b => b.payment.toLowerCase().includes('pix')).reduce((s, b) => s + b.total, 0);
+      const cardTotal = bookings.filter(b => b.payment.toLowerCase().includes('cart')).reduce((s, b) => s + b.total, 0);
+      const cashTotal = bookings.filter(b => b.payment.toLowerCase().includes('dinheiro')).reduce((s, b) => s + b.total, 0);
+      const maxVal = Math.max(pixTotal, cardTotal, cashTotal, 1);
+
+      document.getElementById('payment-chart-bars').innerHTML = [
+        { label: 'Pix', val: pixTotal, color: 'bg-emerald-400' },
+        { label: 'Cartão (Crédito/Débito)', val: cardTotal, color: 'bg-pink-400' },
+        { label: 'Dinheiro', val: cashTotal, color: 'bg-amber-400' }
+      ].map(item => `
+        <div class="bg-[#140c1b] p-3 rounded-xl border border-white/5 space-y-1.5">
+          <div class="flex justify-between text-xs">
+            <span class="text-slate-300 font-semibold">${item.label}</span>
+            <span class="font-bold text-white">${formatBRL(item.val)}</span>
+          </div>
+          <div class="w-full h-2 bg-slate-800 rounded-full overflow-hidden">
+            <div class="${item.color} h-full rounded-full" style="width: ${Math.round((item.val / maxVal) * 100)}%"></div>
+          </div>
+        </div>
+      `).join('');
+
+      // Render Bookings List
+      const listEl = document.getElementById('ceo-bookings-list');
+      document.getElementById('agenda-counter-badge').innerText = `${bookings.length} registros`;
+      if (bookings.length === 0) {
+        listEl.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Nenhum agendamento registrado ainda.</p>`;
+      } else {
+        listEl.innerHTML = bookings.map(b => {
+          const cleanPhone = b.clientPhone.replace(/\D/g, '');
+          const reminderUrl = `https://wa.me/55${cleanPhone}?text=${encodeURIComponent(`Olá ${b.clientName}! Passando para lembrar do seu horário com a Ana Clara Nail Designer no dia ${b.date} às ${b.time} (${b.service}). Te espero! 💅✨`)}`;
+          return `
+            <div class="bg-[#140c1b] p-3.5 rounded-xl border border-pink-500/15 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="space-y-1">
+                <div class="flex items-center space-x-2">
+                  <span class="font-bold text-sm text-white">${b.clientName}</span>
+                  <span class="px-2 py-0.5 rounded text-[10px] font-bold ${b.status === 'Concluído' ? 'bg-emerald-500/20 text-emerald-300' : 'bg-amber-500/20 text-amber-300'}">${b.status}</span>
+                </div>
+                <p class="text-xs text-pink-300">${b.service} (${b.shape || 'Padrão'})</p>
+                <p class="text-[11px] text-slate-400">📅 ${b.date} às ⏰ <strong>${b.time}</strong> • ${b.payment} • <strong class="text-emerald-400">${formatBRL(b.total)}</strong></p>
+              </div>
+              <div class="flex items-center space-x-1.5">
+                <a href="${reminderUrl}" target="_blank" class="px-2.5 py-1.5 rounded-lg bg-emerald-500/20 text-emerald-300 text-[11px] font-bold hover:bg-emerald-500/30">WhatsApp</a>
+                <button onclick="toggleBookingStatus('${b.id}')" class="px-2.5 py-1.5 rounded-lg bg-purple-500/20 text-purple-300 text-[11px] font-bold hover:bg-purple-500/30">
+                  ${b.status === 'Concluído' ? 'Reabrir' : 'Concluir'}
+                </button>
+                <button onclick="deleteBooking('${b.id}')" class="p-1.5 rounded-lg bg-rose-500/20 text-rose-300 hover:bg-rose-500/30" title="Excluir">
+                  <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                </button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Render Cashflow List
+      const cfList = document.getElementById('ceo-cashflow-list');
+      if (cashflow.length === 0) {
+        cfList.innerHTML = `<p class="text-xs text-slate-500 text-center py-8">Nenhuma movimentação extra lançada.</p>`;
+      } else {
+        cfList.innerHTML = cashflow.map(c => `
+          <div class="bg-[#140c1b] p-3 rounded-xl border border-white/5 flex items-center justify-between">
+            <div>
+              <span class="text-xs font-bold text-white block">${c.desc}</span>
+              <span class="text-[10px] text-slate-400">${c.date}</span>
+            </div>
+            <div class="flex items-center space-x-3">
+              <span class="text-xs font-extrabold ${c.type === 'income' ? 'text-emerald-400' : 'text-rose-400'}">
+                ${c.type === 'income' ? '+' : '-'} ${formatBRL(c.amount)}
+              </span>
+              <button onclick="deleteCashflow('${c.id}')" class="text-slate-500 hover:text-rose-400">
+                <i data-lucide="x" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+        `).join('');
+      }
+
+      // Render Editable Services List
+      const srvList = document.getElementById('ceo-services-list');
+      srvList.innerHTML = services.map(s => `
+        <div class="bg-[#140c1b] p-3 rounded-xl border border-white/5 flex items-center justify-between gap-2">
+          <div>
+            <span class="text-xs font-bold text-white block">${s.name}</span>
+            <span class="text-[10px] text-purple-300">${s.category}</span>
+          </div>
+          <div class="flex items-center space-x-2">
+            <input type="number" step="0.01" value="${s.price}" onchange="updateServicePrice('${s.id}', this.value)" class="w-24 bg-slate-900 border border-slate-700 rounded-lg px-2 py-1 text-xs text-pink-300 font-bold text-right">
+            <button onclick="deleteCatalogService('${s.id}')" class="p-1.5 rounded-lg bg-rose-500/15 text-rose-400 hover:bg-rose-500/30">
+              <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+      `).join('');
+
+      if (window.lucide) lucide.createIcons();
+    }
+
+    // CEO Actions
+    function ceoAddManualBooking(e) {
+      e.preventDefault();
+      const [y, m, d] = document.getElementById('ceo-b-date').value.split('-');
+      bookings.unshift({
+        id: 'bk_' + Date.now(),
+        clientName: document.getElementById('ceo-b-name').value.trim(),
+        clientPhone: document.getElementById('ceo-b-phone').value.trim(),
+        service: document.getElementById('ceo-b-service').value,
+        shape: 'Definido no Studio',
+        date: `${d}/${m}/${y}`,
+        time: document.getElementById('ceo-b-time').value,
+        payment: document.getElementById('ceo-b-pay').value,
+        total: parseFloat(document.getElementById('ceo-b-price').value),
+        status: 'Agendado'
+      });
+      saveAllState();
+      refreshCeoDashboard();
+      e.target.reset();
+      showToast('Agendamento manual salvo!');
+    }
+
+    function toggleBookingStatus(id) {
+      const b = bookings.find(item => item.id === id);
+      if (b) {
+        b.status = b.status === 'Concluído' ? 'Agendado' : 'Concluído';
+        saveAllState();
+        refreshCeoDashboard();
+      }
+    }
+
+    function deleteBooking(id) {
+      bookings = bookings.filter(b => b.id !== id);
+      saveAllState();
+      refreshCeoDashboard();
+      showToast('Agendamento removido.');
+    }
+
+    function addCashflowEntry(e) {
+      e.preventDefault();
+      cashflow.unshift({
+        id: 'cf_' + Date.now(),
+        type: document.getElementById('cf-type').value,
+        desc: document.getElementById('cf-desc').value.trim(),
+        amount: parseFloat(document.getElementById('cf-amount').value),
+        date: document.getElementById('cf-date').value
+      });
+      saveAllState();
+      refreshCeoDashboard();
+      e.target.reset();
+      showToast('Movimentação registrada!');
+    }
+
+    function deleteCashflow(id) {
+      cashflow = cashflow.filter(c => c.id !== id);
+      saveAllState();
+      refreshCeoDashboard();
+    }
+
+    function updateServicePrice(id, newPrice) {
+      const s = services.find(item => item.id === id);
+      if (s && !isNaN(parseFloat(newPrice))) {
+        s.price = parseFloat(newPrice);
+        saveAllState();
+        renderCatalogAndBookingForm();
+        showToast('Preço atualizado no site!');
+      }
+    }
+
+    function addNewCatalogService(e) {
+      e.preventDefault();
+      const cat = document.getElementById('new-srv-cat').value;
+      const name = document.getElementById('new-srv-name').value.trim();
+      const price = parseFloat(document.getElementById('new-srv-price').value);
+      const isAddon = cat.includes('Nail Art') || cat.includes('Adicionais');
+
+      services.push({
+        id: 's_' + Date.now(),
+        category: cat,
+        name,
+        price,
+        isAddon
+      });
+      saveAllState();
+      renderCatalogAndBookingForm();
+      refreshCeoDashboard();
+      e.target.reset();
+      showToast('Novo serviço adicionado ao catálogo!');
+    }
+
+    function deleteCatalogService(id) {
+      services = services.filter(s => s.id !== id);
+      saveAllState();
+      renderCatalogAndBookingForm();
+      refreshCeoDashboard();
+      showToast('Serviço removido.');
+    }
+
+    function resetDefaultCatalog() {
+      services = [...DEFAULT_SERVICES];
+      saveAllState();
+      renderCatalogAndBookingForm();
+      refreshCeoDashboard();
+      showToast('Tabela original restaurada!');
+    }
+
+    // 8. TOAST & INITIALIZATION
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      document.getElementById('toast-msg').innerText = msg;
+      toast.classList.add('show');
+      setTimeout(() => toast.classList.remove('show'), 2800);
+    }
+
+    function setDefaultTodayDate() {
+      const today = new Date().toISOString().split('T')[0];
+      const bookDate = document.getElementById('book-date');
+      const cfDate = document.getElementById('cf-date');
+      if (bookDate) bookDate.value = today;
+      if (cfDate) cfDate.value = today;
+    }
+
+    window.onload = function () {
+      initParticles();
+      renderCatalogAndBookingForm();
+      setDefaultTodayDate();
+      if (window.lucide) lucide.createIcons();
+    };
   </script>
 </body>
 </html>
